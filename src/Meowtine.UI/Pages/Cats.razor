@@ -1,0 +1,76 @@
+@page "/cats"
+@inherits GameScreen
+
+<PageTitle>Your cats | Meowtine</PageTitle>
+
+<div class="pg">
+    <Heading>Your cats</Heading>
+
+    <div class="card">
+        <strong>Glitch cat</strong>
+        <div class="sm" style="margin: 2px 0 8px">@(Game.GlitchUnlocked ? "Unlocked! Pick Glitch below to play." : $"{Game.HabitsDone} of {Game.HabitsForGlitch} habits done")</div>
+        <div role="progressbar" aria-label="Habits towards the Glitch cat" aria-valuemin="0" aria-valuemax="@Game.HabitsForGlitch" aria-valuenow="@Progress"
+             style="height: 16px; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: var(--card)">
+            <div style="height: 100%; width: @(Progress * 100 / Game.HabitsForGlitch)%; background: var(--on)"></div>
+        </div>
+    </div>
+
+    <CatPicker Picked="@picked" PickedChanged="Pick" />
+
+    <div>
+        <label class="lb" for="cat-name">Your cat's name</label>
+        <input id="cat-name" class="f" type="text" maxlength="12" autocomplete="off" @bind="name" @bind:event="oninput" />
+    </div>
+    <div class="grow"></div>
+    @if (Price > 0 && !Locked)
+    {
+        <p>Changing cats costs @Price fish each time. You have @Game.Fish.</p>
+    }
+    <div class="ft">
+        @if (TooFew && !Locked)
+        {
+            <a class="b2" href="/market">Get more fish</a>
+        }
+        <button type="button" class="b1" disabled="@(Locked || TooFew || NoName)" @onclick="Choose">@ButtonText</button>
+    </div>
+</div>
+
+@code {
+    // Lets a link open this screen on one cat, such as /cats?pick=glitch
+    [SupplyParameterFromQuery(Name = "pick")] public string? Start { get; set; }
+
+    private string picked = "orange";
+    private string name = "";
+
+    private int Progress => Math.Min(Game.HabitsDone, Game.HabitsForGlitch);
+    private bool Locked => Game.IsLocked(Catalog.BreedById(picked));
+    private bool NoName => string.IsNullOrWhiteSpace(name);
+
+    private int Price => Game.PriceToPlayWith(picked);
+    private bool TooFew => Price > 0 && Game.Fish < Price;
+
+    private string ButtonText =>
+        Locked ? $"Unlocks after {Game.HabitsForGlitch} habits"
+        : TooFew ? $"{Price - Game.Fish} more fish needed"
+        : NoName ? "Name your cat first"
+        : picked == Game.Save.ActiveBreed ? "Save name"
+        : $"Play with {name.Trim()} for {Price} fish";
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        Pick(Catalog.Breeds.Any(b => b.Id == Start) ? Start! : Game.Save.ActiveBreed);
+    }
+
+    private void Pick(string breed)
+    {
+        picked = breed;
+        name = Game.NameOf(breed);
+    }
+
+    private async Task Choose()
+    {
+        await State.DoAsync(game => game.ChooseCat(picked, name));
+        Nav.NavigateTo("/");
+    }
+}

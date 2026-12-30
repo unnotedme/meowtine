@@ -1,0 +1,13 @@
+<div>
+    <label class="lb" for="email">Email</label>
+    <input id="email" class="f" type="email" autocomplete="email" value="@Value"
+           @oninput="e => ValueChanged.InvokeAsync((string?)e.Value ?? string.Empty)"
+           aria-invalid="@YesNo(Error != string.Empty)" aria-describedby="email-error" />
+    <ErrorText Id="email-error" Text="@Error" />
+</div>
+
+@code {
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public string Error { get; set; } = "";
+}

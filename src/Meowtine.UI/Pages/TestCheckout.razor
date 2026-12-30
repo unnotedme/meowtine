@@ -1,0 +1,60 @@
+@page "/market/test-checkout"
+@layout BareLayout
+@inherits GameScreen
+@inject MarketService Seller
+
+@* Stands in for the page of a real payment company. It never asks for a card. *@
+
+<PageTitle>Test checkout | Meowtine</PageTitle>
+
+<div class="scroll">
+    <div class="pg">
+        <Heading>Test checkout</Heading>
+        <div class="card" style="background: #FFF0A3; color: #1D2A5E"><strong>This is pretend.</strong> No card is needed and no money is taken.</div>
+        @if (pack is not null)
+        {
+            <div class="card" style="display: flex; justify-content: space-between; gap: 12px"><strong>@pack.Fish fish</strong><strong>@pack.PriceText</strong></div>
+        }
+        else if (!loading)
+        {
+            <p>This order can't be found, or it is already paid.</p>
+        }
+        <ErrorText Text="@error" Card="true" />
+        <div class="grow"></div>
+        <div class="ft">
+            @if (pack is not null)
+            {
+                <button type="button" class="b1" disabled="@busy" @onclick="Pay">Pretend to pay @pack.PriceText</button>
+            }
+            <a class="b2" href="/market">Back to the market</a>
+        </div>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public Guid Order { get; set; }
+
+    private FishPack? pack;
+    private bool loading = true, busy;
+    private string error = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (await Seller.OrderAsync(Order) is { State: PaymentState.NotPaid } order)
+        {
+            pack = Catalog.FishPacks.FirstOrDefault(p => p.Id == order.PackId);
+        }
+        loading = false;
+    }
+
+    private async Task Pay()
+    {
+        if (busy) return;
+
+        busy = true;
+        error = "";
+        if (await Seller.TestPayAsync(Order)) Nav.NavigateTo($"/market?order={Order}", replace: true);
+        else error = "The test payment didn't work. Try again.";
+        busy = false;
+    }
+}

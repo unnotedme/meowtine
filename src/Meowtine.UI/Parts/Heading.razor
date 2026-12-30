@@ -1,0 +1,15 @@
+@* The big title. TakeFocus moves screen readers here when a step changes. *@
+<h1 class="h" tabindex="-1" style="@Style" @ref="heading">@ChildContent</h1>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public bool TakeFocus { get; set; }
+    [Parameter] public string? Style { get; set; }
+
+    private ElementReference heading;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && TakeFocus) await heading.FocusAsync();
+    }
+}

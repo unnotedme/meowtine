@@ -1,0 +1,10 @@
+@inherits GameScreen
+@* Fish that were taken back after a refund may already be spent. *@
+
+@if (Game.Fish < 0)
+{
+    <div class="card">
+        <strong>You're @(-Game.Fish) fish below zero</strong>
+        <p style="margin: 4px 0 0">This can happen when a payment is returned. You keep everything you own, and every finished habit adds @Game.FishPerHabit fish.</p>
+    </div>
+}

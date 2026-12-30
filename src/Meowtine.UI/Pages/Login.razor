@@ -1,0 +1,62 @@
+@page "/login"
+@layout BareLayout
+@inherits AccountScreen
+
+<PageTitle>Log in | Meowtine</PageTitle>
+
+<div class="scroll">
+    <div class="pg">
+        <BackButton OnClick="@(() => Nav.NavigateTo(State.HasCat ? "/settings" : "/welcome"))" />
+        <Heading>Welcome back</Heading>
+
+        @if (State.Email is null && State.HasCat)
+        {
+            <p>@Game.CatName and the habits on this device will be added to your account.</p>
+        }
+
+        <ErrorText Text="@formError" Card="true" />
+
+        <form class="form" novalidate @onsubmit="LogIn">
+            <EmailField @bind-Value="email" Error="@emailError" />
+            <PasswordField @bind-Value="password" Error="@passwordError" />
+            <a class="tx" href="/forgot" style="align-self: flex-start; margin: -8px 0 0 -4px">I forgot my password</a>
+            <button type="submit" class="b1" disabled="@busy">@(busy ? "Logging in…" : "Log in")</button>
+        </form>
+
+        <div class="grow"></div>
+        @if (State.Email is null)
+        {
+            <a class="b2" href="/register">Create an account</a>
+        }
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        email = State.Email ?? "";
+    }
+
+    private async Task LogIn()
+    {
+        if (busy) return;
+
+        emailError = AccountRules.CheckEmail(email);
+        passwordError = AccountRules.CheckPassword(password);
+        if (emailError != "" || passwordError != "") return;
+
+        // Don't mix two people's cats.
+        var address = email.Trim();
+        if (State.Email is { } owner && !owner.Equals(address, StringComparison.OrdinalIgnoreCase))
+        {
+            formError = $"This device still has the cat of {owner}. Log in with that email, or log out in Settings first.";
+            return;
+        }
+
+        if (!await SendAsync(() => Account.LogInAsync(address, password))) return;
+
+        await State.LoggedInAsync(address);
+        Nav.NavigateTo(State.HasCat ? "/" : "/welcome");
+    }
+}

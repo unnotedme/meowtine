@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Meowtine</title>
+    <base href="/" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap" />
+    <link rel="stylesheet" href="_content/Meowtine.UI/meowtine.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+</head>
+
+<body>
+    <div id="app"><p class="waking">Waking the cat…</p></div>
+
+    <div id="blazor-error-ui" style="display: none">
+        Something went wrong. <a href="." class="reload">Reload</a>
+    </div>
+
+    <script src="save.js"></script>
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script>navigator.serviceWorker?.register('service-worker.js', { updateViaCache: 'none' }).catch(error => console.warn('Offline mode is off:', error.message));</script>
+</body>
+
+</html>

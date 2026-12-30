@@ -1,0 +1,95 @@
+@* The outside of every screen: loads the save and applies the display settings. *@
+@implements IAsyncDisposable
+@inject GameState State
+@inject NavigationManager Nav
+@inject IJSRuntime Js
+
+@if (State.Game is not { } game || (!State.HasCat && !WorksWithoutCat))
+{
+    <p class="waking">Waking the cat…</p>
+}
+else
+{
+    <div class="@Classes(game.Save.Display)" style="@Zoom(game.Save.Display)">
+        @ChildContent
+    </div>
+}
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private static readonly string[] OpenScreens = ["welcome", "register", "login", "forgot", "new-password"];
+
+    private Timer? timer;
+    private DateOnly day = GameState.Today;
+    private DotNetObjectReference<Shell>? self;
+    private IJSObjectReference? watcher;
+
+    private bool WorksWithoutCat => OpenScreens.Contains(Nav.ToBaseRelativePath(Nav.Uri).Split('?')[0]);
+
+    protected override async Task OnInitializedAsync()
+    {
+        State.Changed += Redraw;
+        timer = new Timer(_ => InvokeAsync(CheckAsync), null, TimeSpan.FromSeconds(20), TimeSpan.FromSeconds(20));
+        await State.LoadAsync();
+        SendHomeless();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        self = DotNetObjectReference.Create(this);
+        await using var script = await Js.InvokeAsync<IJSObjectReference>("import", "./_content/Meowtine.UI/app.js");
+        watcher = await script.InvokeAsync<IJSObjectReference>("watchReturns", self);
+    }
+
+    // Someone came back to the app, or the internet did.
+    [JSInvokable]
+    public Task OnReturn() => State.BackUpAsync();
+
+    private async Task CheckAsync()
+    {
+        // If the app is left open past midnight, show the new day.
+        if (day != GameState.Today)
+        {
+            day = GameState.Today;
+            State.Redraw();
+        }
+
+        if (State.Backup is Backup.Offline or Backup.Problem) await State.BackUpAsync(); // try again
+    }
+
+    private void Redraw() => InvokeAsync(() =>
+    {
+        SendHomeless();
+        StateHasChanged();
+    });
+
+    // Nobody has adopted a cat yet, so start at the beginning.
+    private void SendHomeless()
+    {
+        if (State.Game is not null && !State.HasCat && !WorksWithoutCat) Nav.NavigateTo("/welcome", replace: true);
+    }
+
+    private static string Classes(DisplaySettings d) =>
+        "mt" + (d.HighContrast ? " hc" : "") + (d.PlainTitles ? " plain" : "") + (d.ReduceMotion ? " still" : "");
+
+    // Some countries write 1,15 but CSS needs 1.15, so always use a dot.
+    private static string Zoom(DisplaySettings d) =>
+        FormattableString.Invariant($"--zoom:{d.TextSize};--zoom-some:{Math.Min(d.TextSize, 1.15)}");
+
+    public async ValueTask DisposeAsync()
+    {
+        State.Changed -= Redraw;
+        timer?.Dispose();
+
+        if (watcher is not null)
+        {
+            await watcher.InvokeVoidAsync("stop");
+            await watcher.DisposeAsync();
+        }
+
+        self?.Dispose();
+    }
+}

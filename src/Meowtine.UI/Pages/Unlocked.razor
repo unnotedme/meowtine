@@ -1,0 +1,28 @@
+@page "/unlocked"
+@layout BareLayout
+@inherits GameScreen
+
+<PageTitle>You unlocked the Glitch cat | Meowtine</PageTitle>
+
+<div class="scroll">
+    <div class="pg">
+        <Heading>You unlocked the Glitch cat</Heading>
+        <Burst><Cat Breed="glitch" Pose="cheer" Items="@Yarn" /></Burst>
+        <p>@Game.HabitsForGlitch habits done! The Glitch cat fell out of an old CD-ROM and wants to stay.</p>
+        <div class="grow"></div>
+        <div class="ft">
+            <a class="b1" href="/cats?pick=glitch">Meet the Glitch cat</a>
+            <a class="b2" href="/">Stay with @Game.CatName</a>
+        </div>
+    </div>
+</div>
+
+@code {
+    private static readonly string[] Yarn = ["yarn"];
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (!Game.GlitchUnlocked) Nav.NavigateTo("/", replace: true);
+    }
+}

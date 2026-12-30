@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Meowtine.Api/Meowtine.Api.csproj" />
+    <Project Path="src/Meowtine.Core/Meowtine.Core.csproj" />
+    <Project Path="src/Meowtine.UI/Meowtine.UI.csproj" />
+    <Project Path="src/Meowtine.Web/Meowtine.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Meowtine.Core.Tests/Meowtine.Core.Tests.csproj" />
+    <Project Path="tests/Meowtine.UI.Tests/Meowtine.UI.Tests.csproj" />
+  </Folder>
+</Solution>

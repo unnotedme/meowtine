@@ -1,0 +1,25 @@
+<svg width="@Size" height="@Size" viewBox="0 0 24 24" aria-hidden="true" style="flex: none">
+    <path d="@Shape" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public int Size { get; set; } = 24;
+
+    private string Shape => Name switch
+    {
+        "home" => "M3 11L12 3L21 11M6 9V20H18V9M10 20V14H14V20",
+        "shop" => "M4 8H20L21 21H3ZM8 11V7C8 1 16 1 16 7V11",
+        "week" => "M4 5H20V20H4ZM4 10H20M8 3V6M16 3V6M9 15H15",
+        "cats" => "M4 11L5 3L10 7H14L19 3L20 11C21 17 17 21 12 21C7 21 3 17 4 11ZM9 13V14M15 13V14",
+        "settings" => "M4 7H11M17 7H20M11 7A3 3 0 1 0 17 7A3 3 0 1 0 11 7M4 17H7M13 17H20M7 17A3 3 0 1 0 13 17A3 3 0 1 0 7 17",
+        "back" => "M15 5L8 12L15 19",
+        "plus" => "M12 5V19M5 12H19",
+        "check" => "M5 12.5L10 17.5L19 7",
+        "next" => "M9 5L16 12L9 19",
+        "warning" => "M12 3L22 20H2ZM12 9V14M12 17V17.2",
+        "offline" => "M3 3L21 21M5 11C6 10 7 9.5 8.5 9M12 8.5C15 8.5 17 9.5 19 11M8 15C9 14 10.5 13.5 12 13.5M12 18.5V18.7",
+        "edit" => "M4 20L5.5 15L16 4.5L19.5 8L9 18.5ZM13.5 7L17 10.5",
+        _ => "",
+    };
+}

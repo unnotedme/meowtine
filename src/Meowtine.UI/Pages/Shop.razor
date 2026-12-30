@@ -1,0 +1,133 @@
+@page "/shop"
+@inherits GameScreen
+
+<PageTitle>Shop | Meowtine</PageTitle>
+
+<div class="stage pinned">
+    <div class="fill"><Room Items="@Preview(Catalog.RoomSlots)" /></div>
+    <div class="@Hop kitty"><Cat Breed="@Game.Save.ActiveBreed" Happy="@happy" Items="@Preview(Catalog.CatSlots)" /></div>
+    <div class="says" role="status"><strong style="color: var(--berry)">@Game.CatName:</strong> @Line</div>
+</div>
+
+<div class="pg" style="padding: 14px 16px 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px">
+        <Heading>Shop</Heading>
+        <a class="b2" href="/market">Get more fish</a>
+    </div>
+    <BelowZero />
+    <div role="group" aria-label="Shop for" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+        @foreach (var (name, isRoom) in Aisles)
+        {
+            <button type="button" class="b2" style="border-radius: 12px" aria-pressed="@YesNo(room == isRoom)" @onclick="() => GoTo(isRoom)">
+                @if (room == isRoom)
+                {
+                    <Icon Name="check" Size="20" />
+                }
+                @name
+            </button>
+        }
+    </div>
+
+    @foreach (var slot in room ? Catalog.RoomSlots : Catalog.CatSlots)
+    {
+        <section @key="slot.Id">
+            <h2 style="margin: 4px 0 8px; font-size: 18px">@slot.Title</h2>
+            <div class="gr">
+                @foreach (var item in Catalog.Items.Where(i => i.Slot == slot.Id))
+                {
+                    var owned = Game.Owns(item);
+                    var on = trying?.Slot == item.Slot ? trying == item : Game.IsOn(item);
+                    <button @key="item.Id" type="button" class="tile @(owned ? "" : "unowned")" aria-pressed="@YesNo(on)" @onclick="() => Tap(item)">
+                        @if (on)
+                        {
+                            <span class="ck"><Icon Name="check" Size="18" /></span>
+                        }
+                        <span style="display: block; width: 76px; height: 64px; overflow: hidden">
+                            @if (room)
+                            {
+                                <Room Only="@item.Id" />
+                            }
+                            else
+                            {
+                                <Cat Only="@item.Id" />
+                            }
+                        </span>
+                        <span>@item.Name</span>
+                        <span style="color: var(--berry)">@Status(item, owned, on)</span>
+                    </button>
+                }
+            </div>
+        </section>
+    }
+
+    @if (trying is not null)
+    {
+        <div class="ft">
+            <button type="button" class="b1" disabled="@(Missing > 0)" @onclick="Buy">
+                @(Missing > 0
+                    ? $"Earn {Missing} more fish for this"
+                    : $"Buy {trying.Name.ToLowerInvariant()} for {trying.Price} fish")
+            </button>
+        </div>
+    }
+</div>
+
+@code {
+    private static readonly (string Name, bool IsRoom)[] Aisles = [("Closet", false), ("Room", true)];
+
+    private bool room;
+    private Item? trying;
+    private string? line;
+    private bool happy;
+    private int beat;
+
+    private int Missing => trying!.Price - Game.Fish;
+    private string Hop => beat == 0 ? "" : $"hop-{beat % 2}";
+
+    private string Line =>
+        trying is null ? line ?? Game.Cat.Hello
+        : room ? $"How about the {trying.Name.ToLowerInvariant()}?"
+        : $"Ooh. Trying the {trying.Name.ToLowerInvariant()}.";
+
+    private string Status(Item item, bool owned, bool on) =>
+        !owned ? $"{item.Price} fish" : !on ? "Owned" : room ? "In room" : "Wearing";
+
+    private void GoTo(bool isRoom)
+    {
+        room = isRoom;
+        trying = null;
+    }
+
+    // Owned items go on or off. Others are only tried on until you buy them.
+    private async Task Tap(Item item)
+    {
+        if (Game.Owns(item))
+        {
+            trying = null;
+            await State.DoAsync(game => game.PutOn(item));
+        }
+        else
+        {
+            trying = trying == item ? null : item;
+        }
+    }
+
+    private async Task Buy()
+    {
+        var item = trying;
+        if (item is null) return;
+
+        trying = null;
+        var bought = false;
+        await State.DoAsync(game => bought = game.Buy(item));
+        if (!bought) return;
+
+        line = room ? "Our room looks so good." : "For me? I love it.";
+        happy = true;
+        beat++;
+    }
+
+    // What is on now, but with the item being tried in its place.
+    private List<string> Preview(IEnumerable<Slot> slots) =>
+        slots.Select(s => trying?.Slot == s.Id ? trying.Id : Game.InSlot(s.Id)).OfType<string>().ToList();
+}

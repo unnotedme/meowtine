@@ -1,0 +1,123 @@
+@page "/market"
+@inherits GameScreen
+@inject MarketService Seller
+
+<PageTitle>Fish market | Meowtine</PageTitle>
+
+<div class="pg">
+    <BackButton OnClick="@(() => Nav.NavigateTo("/shop"))" />
+    <Heading>Fish market</Heading>
+
+    @if (arrived > 0)
+    {
+        <div class="card" role="status" style="display: flex; align-items: center; gap: 12px">
+            <div style="flex: none; width: 90px; height: 98px"><Cat Breed="@Game.Save.ActiveBreed" Pose="eat" /></div>
+            <span><strong>@arrived fish have arrived.</strong> You now have @Game.Fish.</span>
+        </div>
+    }
+
+    <BelowZero />
+
+    <p>You earn fish by finishing habits. If you'd like more, you can buy some here.</p>
+
+    @if (State.Email is null)
+    {
+        <div class="card">
+            <strong>You need an account first</strong>
+            <p style="margin: 4px 0 14px">It keeps the fish you pay for safe if you lose this device.</p>
+            <a class="b1" href="/register">Create an account</a>
+            <a class="tx" href="/login" style="justify-content: center">I already have an account</a>
+        </div>
+    }
+    else if (loading)
+    {
+        <p>Opening the market…</p>
+    }
+    else if (info is null or { Mode: MarketMode.Closed })
+    {
+        <div class="card">
+            <strong>The market is closed</strong>
+            <p style="margin: 4px 0 14px">@(info is null ? "You may be offline. Check your internet and try again." : "Buying fish isn't available yet.")</p>
+            <button type="button" class="b2" style="width: 100%" @onclick="OpenAsync">Try again</button>
+        </div>
+    }
+    else
+    {
+        <div class="card" style="background: #FFF0A3; color: #1D2A5E">
+            <strong>Test market.</strong>
+            @TestText
+        </div>
+        <ErrorText Text="@error" Card="true" />
+        @foreach (var pack in Catalog.FishPacks)
+        {
+            <section @key="pack.Id" class="card" style="display: flex; align-items: center; gap: 12px">
+                <FishPile Count="@(Catalog.FishPacks.IndexOf(pack) + 1)" />
+                <h2 style="flex: 1; margin: 0; font-size: 18px">@pack.Fish fish</h2>
+                <button type="button" class="b1" disabled="@busy" aria-label="Buy @pack.Fish fish for @pack.PriceText" @onclick="() => Buy(pack)">@pack.PriceText</button>
+            </section>
+        }
+        <p class="sm">You pay once per pack. It never renews by itself.</p>
+    }
+</div>
+
+@code {
+    // The checkout sends people back here with the order they paid for.
+    [SupplyParameterFromQuery] public Guid? Order { get; set; }
+
+    private MarketInfo? info;
+    private bool loading = true, busy;
+    private string error = "";
+    private int arrived;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (State.Email is null) return;
+        await OpenAsync();
+
+        if (Order is not { } id) return;
+
+        var order = await Seller.OrderAsync(id);
+        if (order is { State: PaymentState.Returned }) await State.BackUpAsync(); // brings the new balance
+        if (order is not { State: PaymentState.Paid })
+        {
+            error = order?.State switch
+            {
+                PaymentState.NotPaid => "That payment didn't go through. Nothing was bought.",
+                PaymentState.Waiting => "Your bank is still working on this payment. Your fish come when it's done.",
+                PaymentState.Returned => "This payment was returned, so its fish went back too.",
+                _ => "We couldn't check your payment. Reload this page in a minute.",
+            };
+            return;
+        }
+
+        await State.BackUpAsync(); // brings the new fish to this device
+        if (State.Backup == Backup.Saved) arrived = Catalog.FishPacks.First(p => p.Id == order.PackId).Fish;
+        else error = "Your fish are paid for. They will show up when you're back online.";
+    }
+
+    private string TestText => info?.Mode == MarketMode.StripeTest
+        ? " No money is taken. Never type a real card. Use 4242 4242 4242 4242, any future date and any CVC."
+        : " Payments are pretend. No money is taken.";
+
+    private async Task OpenAsync()
+    {
+        loading = true;
+        info = await Seller.InfoAsync();
+        loading = false;
+    }
+
+    private async Task Buy(FishPack pack)
+    {
+        if (busy) return;
+
+        busy = true;
+        error = "";
+        arrived = 0;
+
+        var checkout = await Seller.StartAsync(pack);
+        if (checkout is not null) Nav.NavigateTo(checkout.Address);
+        else error = "The market didn't answer. Nothing was bought. Try again in a minute.";
+
+        busy = false;
+    }
+}

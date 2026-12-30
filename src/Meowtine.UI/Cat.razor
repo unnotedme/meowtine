@@ -1,0 +1,284 @@
+@* The cat, drawn in SVG. Set Only to draw one item by itself, for the shop. *@
+<svg class="@Motion" viewBox="@ViewBox" width="100%" height="100%" role="img" aria-label="@Label">
+<defs>
+<clipPath id="mt-head"><path d="M116 34C150 32 178 50 186 80C189 92 194 100 206 107C198 109 193 112 190 115C193 121 197 126 203 130C191 133 181 132 174 131C160 147 138 153 116 153C94 153 72 147 58 131C51 132 41 133 29 130C35 126 39 121 42 115C39 112 34 109 26 107C38 100 43 92 46 80C54 50 82 32 116 34Z"></path></clipPath><clipPath id="mt-st"><path d="M158 240C192 252 226 232 229 192C231 164 212 146 190 152C182 155 180 162 184 167C196 164 204 174 200 188C196 204 180 210 160 208Z"></path></clipPath>
+<clipPath id="mt-sb"><path d="M92 136C80 154 74 170 68 188C52 202 46 226 54 246H178C186 226 180 202 164 188C158 170 152 154 140 136Z"></path></clipPath>
+<clipPath id="mt-shl"><path d="M42 247C38 236 48 229 60 230C74 231 82 238 82 247C80 252 44 252 42 247Z"></path></clipPath>
+<clipPath id="mt-shr"><path d="M190 247C194 236 184 229 172 230C158 231 150 238 150 247C152 252 188 252 190 247Z"></path></clipPath>
+<clipPath id="mt-sfl"><path d="M88 172C90 194 90 212 87 228C78 231 75 238 77 245C79 252 109 252 112 245C114 239 113 233 111 228L112 172Z"></path></clipPath>
+<clipPath id="mt-sfr"><path d="M144 172C142 194 142 212 145 228C154 231 157 238 155 245C153 252 123 252 120 245C118 239 119 233 121 228L120 172Z"></path></clipPath>
+<clipPath id="mt-et"><path d="M158 240C192 252 226 232 229 192C231 164 212 146 190 152C182 155 180 162 184 167C196 164 204 174 200 188C196 204 180 210 160 208Z"></path></clipPath>
+<clipPath id="mt-eb"><path d="M92 136C80 154 74 170 68 188C52 202 46 226 54 246H178C186 226 180 202 164 188C158 170 152 154 140 136Z"></path></clipPath>
+<clipPath id="mt-ehl"><path d="M42 247C38 236 48 229 60 230C74 231 82 238 82 247C80 252 44 252 42 247Z"></path></clipPath>
+<clipPath id="mt-ehr"><path d="M190 247C194 236 184 229 172 230C158 231 150 238 150 247C152 252 188 252 190 247Z"></path></clipPath>
+<clipPath id="mt-lb"><path d="M40 218C38 184 72 164 116 164C162 164 200 186 204 218C206 240 196 249 180 249H62C46 249 41 238 40 218Z"></path></clipPath>
+<clipPath id="mt-lp1"><path d="M66 249C62 236 72 229 86 229C100 229 108 237 105 249Z"></path></clipPath>
+<clipPath id="mt-lp2"><path d="M112 249C109 237 118 229 131 229C146 229 153 237 150 249Z"></path></clipPath>
+<clipPath id="mt-lt"><path d="M198 214C224 214 236 232 224 244C212 254 172 253 150 251C138 249 138 235 150 234C170 234 186 236 192 230Z"></path></clipPath>
+<clipPath id="mt-zb"><path d="M30 226C24 184 70 146 134 146C196 146 234 184 228 222C226 242 208 249 184 249H60C42 249 32 242 30 226Z"></path></clipPath>
+<clipPath id="mt-zt"><path d="M226 200C240 226 226 250 194 253C160 256 132 255 112 252C98 249 98 234 112 233C142 234 172 236 194 224Z"></path></clipPath>
+<clipPath id="mt-zp"><path d="M40 250C34 238 46 231 60 231C74 231 84 238 80 250Z"></path></clipPath>
+<clipPath id="mt-pt"><path d="M190 122C204 102 190 82 196 60C202 40 230 40 232 60C234 74 220 78 219 92C219 108 224 122 215 142Z"></path></clipPath>
+<clipPath id="mt-pf"><path d="M150 190C146 208 152 218 150 230C138 232 132 240 135 247C138 252 170 252 174 246C176 240 175 234 172 230L184 190Z"></path></clipPath>
+<clipPath id="mt-pb"><path d="M70 186C96 150 130 122 168 112C200 106 222 130 221 164C220 192 206 208 186 212C156 214 136 224 112 232C84 236 66 216 70 186Z"></path></clipPath>
+<clipPath id="mt-ph"><path d="M170 170C160 196 180 212 176 230C164 232 158 240 161 247C164 252 200 252 204 246C207 240 205 232 200 228C206 210 222 192 221 162Z"></path></clipPath>
+<clipPath id="mt-pl1"><path d="M78 208C64 214 56 218 48 219C36 219 32 230 40 236C56 240 80 236 98 228Z"></path></clipPath>
+<clipPath id="mt-pl2"><path d="M108 212C96 224 82 231 68 231C54 230 48 243 57 249C84 254 126 250 148 230C160 216 148 202 134 202Z"></path></clipPath>
+<clipPath id="mt-ct"><path d="M158 240C192 252 226 232 229 192C231 164 212 146 190 152C182 155 180 162 184 167C196 164 204 174 200 188C196 204 180 210 160 208Z"></path></clipPath>
+<clipPath id="mt-cl"><path d="M76 200C70 214 70 222 72 230C60 232 54 240 57 247C60 252 98 252 102 246C105 240 104 234 102 228L110 214Z"></path></clipPath>
+<clipPath id="mt-cr"><path d="M156 200C162 214 162 222 160 230C172 232 178 240 175 247C172 252 134 252 130 246C127 240 128 234 130 228L122 214Z"></path></clipPath>
+<clipPath id="mt-cb"><path d="M92 136C78 156 70 180 72 204C74 226 92 234 116 234C140 234 158 226 160 204C162 180 154 156 140 136Z"></path></clipPath>
+<clipPath id="mt-ca"><path d="M98 160C84 166 68 160 58 148C54 138 46 130 36 132C22 136 20 152 30 160C44 178 68 192 96 188Z"></path></clipPath>
+<clipPath id="mt-cz"><path d="M134 160C148 166 164 160 174 148C178 138 186 130 196 132C210 136 212 152 202 160C188 178 164 192 136 188Z"></path></clipPath>
+<clipPath id="mt-eyes"><path d="M71 106C62 84 72 62 92 61C107 61 111 80 107 101C105 114 79 118 71 106Z"></path><path d="M161 106C170 84 160 62 140 61C125 61 121 80 125 101C127 114 153 118 161 106Z"></path></clipPath>
+<clipPath id="mt-ears"><path d="M50 78C36 54 24 30 21 8C48 8 78 22 98 42Z"></path><path d="M182 78C196 54 208 30 211 8C184 8 154 22 134 42Z"></path></clipPath>
+<linearGradient id="mt-holo" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="200" y2="250"><stop offset="0" stop-color="#FF8ACB"></stop><stop offset=".35" stop-color="#B08CFF"></stop><stop offset=".65" stop-color="#6FDCFF"></stop><stop offset="1" stop-color="#C6F25E"></stop></linearGradient>
+<linearGradient id="mt-iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0B2A" stop-opacity=".62"></stop><stop offset=".5" stop-color="#0B0B2A" stop-opacity=".1"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity=".55"></stop></linearGradient>
+</defs>
+<g display="@Show("sit")" stroke-linecap="round" stroke-linejoin="round">
+<g class="mc-breathe">
+<ellipse cx="122" cy="250" rx="86" ry="8" fill="#1D2A5E" opacity=".22"></ellipse>
+<g class="mc-tail">
+<path d="M158 240C192 252 226 232 229 192C231 164 212 146 190 152C182 155 180 162 184 167C196 164 204 174 200 188C196 204 180 210 160 208Z" fill="@C.Fur"></path><g clip-path="url(#mt-st)"><path d="M170 140H240V186L226 178L218 190L208 178L198 188L186 172L170 176Z" fill="@C.Tip"></path><path display="@Show("stripes")" d="M234 176L205 182L234 190ZM234 204L200 200L224 222ZM206 248L186 206L182 246Z" fill="@C.Mark"></path><path d="M150 256V236C190 240 216 224 217 190C217 172 208 160 194 156L240 140V256Z" fill="@C.Line" opacity=".2"></path></g><path d="M158 240C192 252 226 232 229 192C231 164 212 146 190 152C182 155 180 162 184 167C196 164 204 174 200 188C196 204 180 210 160 208Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+</g>
+<path d="M92 136C80 154 74 170 68 188C52 202 46 226 54 246H178C186 226 180 202 164 188C158 170 152 154 140 136Z" fill="@C.Fur"></path><g clip-path="url(#mt-sb)"><path display="@Show("stripes")" d="M46 196L78 204L46 212ZM42 218L72 222L44 230ZM186 196L154 204L186 212ZM190 218L160 222L188 230Z" fill="@C.Mark"></path><g display="@Show("calico")"><path d="M40 186C64 180 78 196 76 216C72 232 56 240 40 238Z" fill="#FF9A3D"></path><path d="M146 164C172 164 190 186 190 212C176 218 160 210 154 196C148 184 144 172 146 164Z" fill="#4A4166"></path></g><path display="@Show("glitch")" fill="#FFFFFF" opacity=".8" d="M54 206h14v6h-14zM64 212h12v6h-12zM158 212h14v6h-14zM168 218h12v6h-12z"></path><path d="M66 134H170V160C140 176 96 176 66 164ZM190 186C184 214 172 236 150 250H200Z" fill="@C.Line" opacity=".2"></path><path d="M104 196H128V250H104Z" fill="@C.Line" opacity=".2"></path></g><path d="M92 136C80 154 74 170 68 188C52 202 46 226 54 246H178C186 226 180 202 164 188C158 170 152 154 140 136Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M82 238C88 222 84 206 70 198" fill="none" stroke="@C.Line" stroke-width="3.5"></path><path d="M150 238C144 222 148 206 162 198" fill="none" stroke="@C.Line" stroke-width="3.5"></path><path d="M42 247C38 236 48 229 60 230C74 231 82 238 82 247C80 252 44 252 42 247Z" fill="@C.Fur"></path><g clip-path="url(#mt-shl)"><path d="M36 226H90V256H36Z" fill="@C.Paw"></path></g><path d="M42 247C38 236 48 229 60 230C74 231 82 238 82 247C80 252 44 252 42 247Z" fill="none" stroke="@C.Line" stroke-width="4.5"></path>
+<path d="M53 242V249M64 242V249" fill="none" stroke="@C.Toe" stroke-width="3"></path><path d="M190 247C194 236 184 229 172 230C158 231 150 238 150 247C152 252 188 252 190 247Z" fill="@C.Fur"></path><g clip-path="url(#mt-shr)"><path d="M142 226H196V256H142Z" fill="@C.Paw"></path><path d="M176 226H196V256H176Z" fill="@C.Line" opacity=".2"></path></g><path d="M190 247C194 236 184 229 172 230C158 231 150 238 150 247C152 252 188 252 190 247Z" fill="none" stroke="@C.Line" stroke-width="4.5"></path>
+<path d="M179 242V249M168 242V249" fill="none" stroke="@C.Toe" stroke-width="3"></path><path d="M88 172C90 194 90 212 87 228C78 231 75 238 77 245C79 252 109 252 112 245C114 239 113 233 111 228L112 172Z" fill="@C.Fur"></path><g clip-path="url(#mt-sfl)"><path d="M70 224L82 219L90 226L99 218L107 226L116 220V256H70Z" fill="@C.Paw"></path></g><path d="M89 186C90 200 90 214 87 228C78 231 75 238 77 245C79 252 109 252 112 245C114 239 113 233 111 228L112 196" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M90 241V249M100 241V249" fill="none" stroke="@C.Toe" stroke-width="3"></path><path d="M144 172C142 194 142 212 145 228C154 231 157 238 155 245C153 252 123 252 120 245C118 239 119 233 121 228L120 172Z" fill="@C.Fur"></path><g clip-path="url(#mt-sfr)"><path d="M162 224L150 219L142 226L133 218L125 226L116 220V256H162Z" fill="@C.Paw"></path><path d="M136 170H160V256H140C146 230 142 200 136 170Z" fill="@C.Line" opacity=".2"></path></g><path d="M143 186C142 200 142 214 145 228C154 231 157 238 155 245C153 252 123 252 120 245C118 239 119 233 121 228L120 196" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M142 241V249M132 241V249" fill="none" stroke="@C.Toe" stroke-width="3"></path><g transform=""><path d="M84 140C80 154 82 166 88 174L95 171C96 180 100 187 106 192L111 185L116 200L121 185L126 192C132 187 136 180 137 171L144 174C150 166 152 154 148 140Z" fill="@C.Chest" stroke="@C.Line" stroke-width="3.500"></path><path d="M85 142H147V160C132 170 102 170 84 160Z" fill="@C.Line" opacity=".18"></path></g>
+</g>
+</g>
+<g display="@Show("eat")" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="122" cy="250" rx="86" ry="8" fill="#1D2A5E" opacity=".22"></ellipse>
+<g class="mc-tail">
+<path d="M158 240C192 252 226 232 229 192C231 164 212 146 190 152C182 155 180 162 184 167C196 164 204 174 200 188C196 204 180 210 160 208Z" fill="@C.Fur"></path><g clip-path="url(#mt-et)"><path d="M170 140H240V186L226 178L218 190L208 178L198 188L186 172L170 176Z" fill="@C.Tip"></path><path display="@Show("stripes")" d="M234 176L205 182L234 190ZM234 204L200 200L224 222ZM206 248L186 206L182 246Z" fill="@C.Mark"></path><path d="M150 256V236C190 240 216 224 217 190C217 172 208 160 194 156L240 140V256Z" fill="@C.Line" opacity=".2"></path></g><path d="M158 240C192 252 226 232 229 192C231 164 212 146 190 152C182 155 180 162 184 167C196 164 204 174 200 188C196 204 180 210 160 208Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+</g>
+<path d="M92 136C80 154 74 170 68 188C52 202 46 226 54 246H178C186 226 180 202 164 188C158 170 152 154 140 136Z" fill="@C.Fur"></path><g clip-path="url(#mt-eb)"><path display="@Show("stripes")" d="M46 196L78 204L46 212ZM42 218L72 222L44 230ZM186 196L154 204L186 212ZM190 218L160 222L188 230Z" fill="@C.Mark"></path><g display="@Show("calico")"><path d="M40 186C64 180 78 196 76 216C72 232 56 240 40 238Z" fill="#FF9A3D"></path><path d="M146 164C172 164 190 186 190 212C176 218 160 210 154 196C148 184 144 172 146 164Z" fill="#4A4166"></path></g><path display="@Show("glitch")" fill="#FFFFFF" opacity=".8" d="M54 206h14v6h-14zM64 212h12v6h-12zM158 212h14v6h-14zM168 218h12v6h-12z"></path><path d="M66 134H170V160C140 176 96 176 66 164ZM190 186C184 214 172 236 150 250H200Z" fill="@C.Line" opacity=".2"></path><path d="M104 196H128V250H104Z" fill="@C.Line" opacity=".2"></path></g><path d="M92 136C80 154 74 170 68 188C52 202 46 226 54 246H178C186 226 180 202 164 188C158 170 152 154 140 136Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M82 238C88 222 84 206 70 198" fill="none" stroke="@C.Line" stroke-width="3.5"></path><path d="M150 238C144 222 148 206 162 198" fill="none" stroke="@C.Line" stroke-width="3.5"></path><path d="M42 247C38 236 48 229 60 230C74 231 82 238 82 247C80 252 44 252 42 247Z" fill="@C.Fur"></path><g clip-path="url(#mt-ehl)"><path d="M36 226H90V256H36Z" fill="@C.Paw"></path></g><path d="M42 247C38 236 48 229 60 230C74 231 82 238 82 247C80 252 44 252 42 247Z" fill="none" stroke="@C.Line" stroke-width="4.5"></path>
+<path d="M53 242V249M64 242V249" fill="none" stroke="@C.Toe" stroke-width="3"></path><path d="M190 247C194 236 184 229 172 230C158 231 150 238 150 247C152 252 188 252 190 247Z" fill="@C.Fur"></path><g clip-path="url(#mt-ehr)"><path d="M142 226H196V256H142Z" fill="@C.Paw"></path><path d="M176 226H196V256H176Z" fill="@C.Line" opacity=".2"></path></g><path d="M190 247C194 236 184 229 172 230C158 231 150 238 150 247C152 252 188 252 190 247Z" fill="none" stroke="@C.Line" stroke-width="4.5"></path>
+<path d="M179 242V249M168 242V249" fill="none" stroke="@C.Toe" stroke-width="3"></path><g transform="translate(0 16)"><path d="M84 140C80 154 82 166 88 174L95 171C96 180 100 187 106 192L111 185L116 200L121 185L126 192C132 187 136 180 137 171L144 174C150 166 152 154 148 140Z" fill="@C.Chest" stroke="@C.Line" stroke-width="3.500"></path><path d="M85 142H147V160C132 170 102 170 84 160Z" fill="@C.Line" opacity=".18"></path></g>
+</g>
+<g display="@Show("loaf")" stroke-linecap="round" stroke-linejoin="round">
+<g class="mc-breathe">
+<ellipse cx="126" cy="250" rx="94" ry="8" fill="#1D2A5E" opacity=".22"></ellipse>
+<path d="M40 218C38 184 72 164 116 164C162 164 200 186 204 218C206 240 196 249 180 249H62C46 249 41 238 40 218Z" fill="@C.Fur"></path><g clip-path="url(#mt-lb)"><path display="@Show("stripes")" d="M208 190L170 200L210 206ZM212 212L176 216L212 228ZM34 194L62 204L34 210Z" fill="@C.Mark"></path><g display="@Show("calico")"><path d="M34 180C62 176 76 196 70 222C60 236 44 240 34 236Z" fill="#FF9A3D"></path><path d="M146 160C176 160 212 180 212 214C190 222 164 212 154 196C148 186 144 172 146 160Z" fill="#4A4166"></path></g><path display="@Show("glitch")" fill="#FFFFFF" opacity=".8" d="M170 196h14v6h-14zM180 202h12v6h-12zM54 214h14v6h-14zM64 220h12v6h-12z"></path><path d="M206 190C204 226 184 240 140 250H210ZM40 164H190V194C150 212 80 212 40 196Z" fill="@C.Line" opacity=".2"></path></g><path d="M40 218C38 184 72 164 116 164C162 164 200 186 204 218C206 240 196 249 180 249H62C46 249 41 238 40 218Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M66 249C62 236 72 229 86 229C100 229 108 237 105 249Z" fill="@C.Fur"></path><g clip-path="url(#mt-lp1)"><path d="M56 222H112V254H56Z" fill="@C.Paw"></path></g><path d="M66 249C62 236 72 229 86 229C100 229 108 237 105 249Z" fill="none" stroke="@C.Line" stroke-width="4.5"></path>
+<path d="M80 242V248M91 242V248" fill="none" stroke="@C.Toe" stroke-width="3"></path><path d="M112 249C109 237 118 229 131 229C146 229 153 237 150 249Z" fill="@C.Fur"></path><g clip-path="url(#mt-lp2)"><path d="M106 222H158V254H106Z" fill="@C.Paw"></path></g><path d="M112 249C109 237 118 229 131 229C146 229 153 237 150 249Z" fill="none" stroke="@C.Line" stroke-width="4.5"></path>
+<path d="M126 242V248M137 242V248" fill="none" stroke="@C.Toe" stroke-width="3"></path><g transform="translate(-4 34)"><path d="M84 140C80 154 82 166 88 174L95 171C96 180 100 187 106 192L111 185L116 200L121 185L126 192C132 187 136 180 137 171L144 174C150 166 152 154 148 140Z" fill="@C.Chest" stroke="@C.Line" stroke-width="3.500"></path><path d="M85 142H147V160C132 170 102 170 84 160Z" fill="@C.Line" opacity=".18"></path></g>
+</g>
+<g class="mc-flick">
+<path d="M198 214C224 214 236 232 224 244C212 254 172 253 150 251C138 249 138 235 150 234C170 234 186 236 192 230Z" fill="@C.Fur"></path><g clip-path="url(#mt-lt)"><path d="M130 226H168L176 236L166 244L172 256H130Z" fill="@C.Tip"></path><path display="@Show("stripes")" d="M204 208L200 232L214 212ZM232 222L206 238L230 242ZM196 256L188 232L182 256Z" fill="@C.Mark"></path><path d="M236 226C220 244 180 246 140 244V258H236Z" fill="@C.Line" opacity=".2"></path></g><path d="M198 214C224 214 236 232 224 244C212 254 172 253 150 251C138 249 138 235 150 234C170 234 186 236 192 230Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+</g>
+</g>
+<g display="@Show("sleep")" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="128" cy="250" rx="102" ry="8" fill="#1D2A5E" opacity=".22"></ellipse>
+<g class="mc-snooze">
+<path d="M30 226C24 184 70 146 134 146C196 146 234 184 228 222C226 242 208 249 184 249H60C42 249 32 242 30 226Z" fill="@C.Fur"></path><g clip-path="url(#mt-zb)"><path display="@Show("stripes")" d="M150 140L156 172L168 142ZM184 146L180 178L200 154ZM212 164L198 190L224 182Z" fill="@C.Mark"></path><g display="@Show("calico")"><path d="M120 140C150 138 164 156 156 176C140 188 120 180 112 164Z" fill="#FF9A3D"></path><path d="M176 140C214 148 236 180 232 214C208 216 184 200 176 178Z" fill="#4A4166"></path></g><path display="@Show("glitch")" fill="#FFFFFF" opacity=".8" d="M176 176h14v6h-14zM186 182h12v6h-12zM150 204h14v6h-14zM160 210h12v6h-12z"></path><path d="M232 190C228 222 190 236 130 250H236ZM20 180C60 240 110 244 150 226V256H20Z" fill="@C.Line" opacity=".2"></path></g><path d="M30 226C24 184 70 146 134 146C196 146 234 184 228 222C226 242 208 249 184 249H60C42 249 32 242 30 226Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M152 238C146 210 164 190 192 196" fill="none" stroke="@C.Line" stroke-width="3.5"></path></g>
+</g>
+<g display="@Show("play")" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="124" cy="250" rx="100" ry="8" fill="#1D2A5E" opacity=".22"></ellipse>
+<g class="mc-wag">
+<path d="M190 122C204 102 190 82 196 60C202 40 230 40 232 60C234 74 220 78 219 92C219 108 224 122 215 142Z" fill="@C.Fur"></path><g clip-path="url(#mt-pt)"><path d="M180 30H240V74L228 68L218 78L208 68L198 76L186 68Z" fill="@C.Tip"></path><path display="@Show("stripes")" d="M182 88L212 92L184 100ZM186 112L216 110L190 124Z" fill="@C.Mark"></path><path d="M234 40C238 80 226 84 228 142H212C214 110 206 96 216 80C226 70 224 52 214 46Z" fill="@C.Line" opacity=".2"></path></g><path d="M190 122C204 102 190 82 196 60C202 40 230 40 232 60C234 74 220 78 219 92C219 108 224 122 215 142Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+</g>
+<path d="M150 190C146 208 152 218 150 230C138 232 132 240 135 247C138 252 170 252 174 246C176 240 175 234 172 230L184 190Z" fill="@C.Fur"></path><g clip-path="url(#mt-pf)"><path d="M126 226L140 222L150 229L160 221L170 228L180 222V256H126Z" fill="@C.Paw"></path><path d="M120 180H190V256H120Z" fill="@C.Line" opacity=".2"></path></g><path d="M150 190C146 208 152 218 150 230C138 232 132 240 135 247C138 252 170 252 174 246C176 240 175 234 172 230L184 190Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M70 186C96 150 130 122 168 112C200 106 222 130 221 164C220 192 206 208 186 212C156 214 136 224 112 232C84 236 66 216 70 186Z" fill="@C.Fur"></path><g clip-path="url(#mt-pb)"><path display="@Show("stripes")" d="M150 108L156 142L168 108ZM184 106L180 140L198 110ZM214 124L194 150L224 146Z" fill="@C.Mark"></path><g display="@Show("calico")"><path d="M126 118C156 108 172 126 166 150C148 162 130 156 120 140Z" fill="#FF9A3D"></path><path d="M184 104C216 108 230 140 224 172C204 176 188 160 184 140Z" fill="#4A4166"></path></g><path display="@Show("glitch")" fill="#FFFFFF" opacity=".8" d="M176 140h14v6h-14zM186 146h12v6h-12zM190 166h14v6h-14zM200 172h12v6h-12z"></path><path d="M66 196C110 214 160 206 222 170V236H66Z" fill="@C.Line" opacity=".2"></path></g><path d="M70 186C96 150 130 122 168 112C200 106 222 130 221 164C220 192 206 208 186 212C156 214 136 224 112 232C84 236 66 216 70 186Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M170 170C160 196 180 212 176 230C164 232 158 240 161 247C164 252 200 252 204 246C207 240 205 232 200 228C206 210 222 192 221 162Z" fill="@C.Fur"></path><g clip-path="url(#mt-ph)"><path d="M150 226L164 220L174 228L184 220L194 228L210 220V256H150Z" fill="@C.Paw"></path><path display="@Show("stripes")" d="M226 176L196 184L222 192Z" fill="@C.Mark"></path><path d="M224 160C214 196 196 204 198 228L206 256H190C190 220 196 190 206 170Z" fill="@C.Line" opacity=".2"></path></g><path d="M168 178C160 196 180 212 176 230C164 232 158 240 161 247C164 252 200 252 204 246C207 240 205 232 200 228C206 210 222 192 221 162" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M176 242V249M187 242V249" fill="none" stroke="@C.Toe" stroke-width="3"></path></g>
+<g display="@Show("cheer")" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="116" cy="250" rx="66" ry="8" fill="#1D2A5E" opacity=".22"></ellipse>
+<g class="mc-bounce">
+<g transform="translate(-14 0)"><g class="mc-tail">
+<path d="M158 240C192 252 226 232 229 192C231 164 212 146 190 152C182 155 180 162 184 167C196 164 204 174 200 188C196 204 180 210 160 208Z" fill="@C.Fur"></path><g clip-path="url(#mt-ct)"><path d="M170 140H240V186L226 178L218 190L208 178L198 188L186 172L170 176Z" fill="@C.Tip"></path><path display="@Show("stripes")" d="M234 176L205 182L234 190ZM234 204L200 200L224 222ZM206 248L186 206L182 246Z" fill="@C.Mark"></path><path d="M150 256V236C190 240 216 224 217 190C217 172 208 160 194 156L240 140V256Z" fill="@C.Line" opacity=".2"></path></g><path d="M158 240C192 252 226 232 229 192C231 164 212 146 190 152C182 155 180 162 184 167C196 164 204 174 200 188C196 204 180 210 160 208Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+</g>
+</g><path d="M76 200C70 214 70 222 72 230C60 232 54 240 57 247C60 252 98 252 102 246C105 240 104 234 102 228L110 214Z" fill="@C.Fur"></path><g clip-path="url(#mt-cl)"><path d="M46 226L60 220L70 228L80 220L90 228L108 220V256H46Z" fill="@C.Paw"></path></g><path d="M74 206C70 216 70 222 72 230C60 232 54 240 57 247C60 252 98 252 102 246C105 240 104 234 102 228L106 224" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M72 241V249M83 241V249" fill="none" stroke="@C.Toe" stroke-width="3"></path><path d="M156 200C162 214 162 222 160 230C172 232 178 240 175 247C172 252 134 252 130 246C127 240 128 234 130 228L122 214Z" fill="@C.Fur"></path><g clip-path="url(#mt-cr)"><path d="M186 226L172 220L162 228L152 220L142 228L124 220V256H186Z" fill="@C.Paw"></path><path d="M160 200H190V256H156Z" fill="@C.Line" opacity=".2"></path></g><path d="M158 206C162 216 162 222 160 230C172 232 178 240 175 247C172 252 134 252 130 246C127 240 128 234 130 228L126 224" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M160 241V249M149 241V249" fill="none" stroke="@C.Toe" stroke-width="3"></path><path d="M92 136C78 156 70 180 72 204C74 226 92 234 116 234C140 234 158 226 160 204C162 180 154 156 140 136Z" fill="@C.Fur"></path><g clip-path="url(#mt-cb)"><ellipse cx="116" cy="204" rx="27" ry="34" fill="@C.Chest"></ellipse><path display="@Show("stripes")" d="M60 186L86 194L62 202ZM64 210L88 212L70 224ZM172 186L146 194L170 202ZM168 210L144 212L162 224Z" fill="@C.Mark"></path><g display="@Show("calico")"><path d="M60 190C78 182 92 196 90 214C84 228 70 232 60 228Z" fill="#FF9A3D"></path><path d="M140 160C160 164 170 190 166 210C152 212 142 196 138 180Z" fill="#4A4166"></path></g><path display="@Show("glitch")" fill="#FFFFFF" opacity=".8" d="M74 206h14v6h-14zM84 212h12v6h-12zM138 186h14v6h-14zM148 192h12v6h-12z"></path><path d="M70 134H170V160C140 176 96 176 66 164ZM164 170C164 214 146 232 112 236H170Z" fill="@C.Line" opacity=".2"></path></g><path d="M92 136C78 156 70 180 72 204C74 226 92 234 116 234C140 234 158 226 160 204C162 180 154 156 140 136Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<g transform=""><path d="M84 140C80 154 82 166 88 174L95 171C96 180 100 187 106 192L111 185L116 200L121 185L126 192C132 187 136 180 137 171L144 174C150 166 152 154 148 140Z" fill="@C.Chest" stroke="@C.Line" stroke-width="3.500"></path><path d="M85 142H147V160C132 170 102 170 84 160Z" fill="@C.Line" opacity=".18"></path></g>
+</g>
+</g>
+
+<g class="mc-neck"><g transform="@NeckPosition">
+<g display="@Show("bell")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M78 142Q116 202 154 142" fill="none" stroke-width="18"></path><path d="M78 142Q116 202 154 142" fill="none" stroke="#E8344E" stroke-width="11"></path><circle cx="116" cy="189" r="12" fill="#FFC93A" stroke-width="3.500"></circle><path d="M104 188H128M116 192V199" stroke-width="2.500"></path></g>
+<g display="@Show("tag")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M78 142Q116 202 154 142" fill="none" stroke-width="18"></path><path d="M78 142Q116 202 154 142" fill="none" stroke="#19A898" stroke-width="11"></path><circle cx="116" cy="181" r="4" fill="none" stroke-width="3"></circle><path d="M116 210C98 198 101 183 110 184C114 184 116 189 116 189C116 189 118 184 122 184C131 183 134 198 116 210Z" fill="#FFE27A" stroke-width="3.500"></path></g>
+<g display="@Show("studs")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M78 142Q116 202 154 142" fill="none" stroke-width="19"></path><path d="M78 142Q116 202 154 142" fill="none" stroke="#7A3FF2" stroke-width="12"></path><path d="M78 142Q116 202 154 142" fill="none" stroke="#F2F5FA" stroke-width="7" stroke-dasharray="0.1 13" stroke-dashoffset="-6"></path></g>
+<g display="@Show("bowtie")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M78 142Q116 202 154 142" fill="none" stroke-width="13"></path><path d="M78 142Q116 202 154 142" fill="none" stroke="#2F6FE0" stroke-width="6"></path><path d="M116 178C106 166 94 162 86 164C82 172 82 188 86 196C94 198 106 192 116 180C126 192 138 198 146 196C150 188 150 172 146 164C138 162 126 166 116 178Z" fill="#2F6FE0"></path><g fill="#FFFFFF" stroke="none"><circle cx="94" cy="172" r="2.6"></circle><circle cx="92" cy="186" r="2.6"></circle><circle cx="102" cy="179" r="2.6"></circle><circle cx="138" cy="172" r="2.6"></circle><circle cx="140" cy="186" r="2.6"></circle><circle cx="130" cy="179" r="2.6"></circle></g><rect x="108" y="170" width="16" height="19" rx="6" fill="#5B93F2"></rect></g>
+<g display="@Show("bandana")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M77 142Q116 196 155 142Q156 160 146 178L116 220L86 178Q76 160 77 142Z" fill="#E8344E"></path><g fill="#FFFFFF" stroke="none"><circle cx="94" cy="174" r="3"></circle><circle cx="108" cy="184" r="3"></circle><circle cx="124" cy="184" r="3"></circle><circle cx="138" cy="174" r="3"></circle><circle cx="116" cy="198" r="3"></circle><circle cx="103" cy="196" r="2.4"></circle><circle cx="129" cy="196" r="2.4"></circle></g><path d="M93 184L116 212L139 184" fill="none" stroke="#FFFFFF" stroke-width="2.500" stroke-dasharray="5 6"></path></g>
+<g display="@Show("ribbon")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M78 142Q116 202 154 142" fill="none" stroke-width="13"></path><path d="M78 142Q116 202 154 142" fill="none" stroke="#FF7FB2" stroke-width="6"></path><path d="M112 184L98 216L108 212L114 220L118 188ZM120 184L134 216L124 212L118 220L114 188Z" fill="#FF7FB2"></path><path d="M116 180C104 160 84 162 84 176C84 190 104 192 116 180C128 192 148 190 148 176C148 162 128 160 116 180Z" fill="#FF9EC6"></path><path d="M94 175Q102 174 110 179M138 175Q130 174 122 179" fill="none" stroke-width="2.500"></path><circle cx="116" cy="182" r="9" fill="#FFC93A" stroke-width="3.500"></circle><path d="M107 181H125M116 185V189" stroke-width="2.500"></path></g>
+<g display="@Show("scarf")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M126 172L144 176L140 224L120 221Z" fill="#3FA66B"></path><path d="M124 190L143 193M122 205L141 208" stroke="#FFF3DD" stroke-width="6"></path><path d="M126 172L144 176L140 224L120 221ZM125 222V230M132 223V231M138 224V232" fill="none"></path><path d="M78 142Q116 202 154 142" fill="none" stroke-width="26"></path><path d="M78 142Q116 202 154 142" fill="none" stroke="#3FA66B" stroke-width="19"></path><path d="M94 158L86 170M110 166L107 182M126 166L129 182M142 154L150 166" stroke="#FFF3DD" stroke-width="6"></path></g>
+
+</g></g>
+<g class="mc-head"><g transform="@HeadPosition">
+<g display="@Show("cat")" stroke-linecap="round" stroke-linejoin="round">
+<g class="mc-earL"><path d="M50 78C36 54 24 30 21 8C48 8 78 22 98 42Z" fill="@C.EarL"></path><g clip-path="url(#mt-ears)"><path d="M54 74C40 52 32 34 30 17C48 20 68 32 82 48Z" fill="@C.Inner"></path><path d="M30 17C48 20 68 32 82 48L74 48C62 36 48 28 33 28Z" fill="@C.Line" opacity=".22"></path></g><path d="M56 74L47 46L58 54L58 38L68 50L74 40L82 60Z" fill="@C.Tuft" stroke="@C.Line" stroke-width="2.500"></path><path d="M50 78C36 54 24 30 21 8C48 8 78 22 98 42Z" fill="none" stroke="@C.Line" stroke-width="5"></path></g>
+<g class="mc-earR"><path d="M182 78C196 54 208 30 211 8C184 8 154 22 134 42Z" fill="@C.EarR"></path><g clip-path="url(#mt-ears)"><path d="M178 74C192 52 200 34 202 17C184 20 164 32 150 48Z" fill="@C.Inner"></path><path d="M202 17C196 44 188 60 178 74L200 70L216 10Z" fill="@C.Line" opacity=".22"></path></g><path d="M176 74L185 46L174 54L174 38L164 50L158 40L150 60Z" fill="@C.Tuft" stroke="@C.Line" stroke-width="2.500"></path><path d="M182 78C196 54 208 30 211 8C184 8 154 22 134 42Z" fill="none" stroke="@C.Line" stroke-width="5"></path></g>
+<path d="M116 34C150 32 178 50 186 80C189 92 194 100 206 107C198 109 193 112 190 115C193 121 197 126 203 130C191 133 181 132 174 131C160 147 138 153 116 153C94 153 72 147 58 131C51 132 41 133 29 130C35 126 39 121 42 115C39 112 34 109 26 107C38 100 43 92 46 80C54 50 82 32 116 34Z" fill="@C.Fur"></path>
+<g clip-path="url(#mt-head)">
+<path display="@Show("stripes")" d="M107 30L116 62L125 30ZM84 34L101 58L103 32ZM148 34L131 58L129 32ZM206 82L172 90L198 97ZM214 106L176 106L206 118ZM26 82L60 90L34 97ZM18 106L56 106L26 118Z" fill="@C.Mark"></path>
+<g display="@Show("calico")"><path d="M10 10H112C116 50 114 86 92 116C70 136 40 136 10 128Z" fill="#FF9A3D"></path><path d="M138 10H230V94C200 104 166 88 150 54Z" fill="#4A4166"></path></g>
+<g display="@Show("ragdoll")" fill="#B08A78"><path d="M10 10H112C112 54 106 96 82 122C62 138 34 134 10 128Z"></path><path d="M222 10H120C120 54 126 96 150 122C170 138 198 134 222 128Z"></path></g>
+<path display="@Show("siamese")" d="M116 50C142 48 170 66 176 94C178 122 150 152 116 152C82 152 54 122 56 94C62 66 90 48 116 50Z" fill="#7B5344"></path>
+<path display="@Show("blaze")" d="M116 38C113 66 109 90 94 108C78 126 88 154 116 156C144 154 154 126 138 108C123 90 119 66 116 38Z" fill="#FFFFFF"></path>
+<g display="@Show("glitch")" fill="#FFFFFF" opacity=".8"><path d="M148 44h18v6h-18zM160 50h18v6h-18zM48 116h14v6h-14zM60 122h12v6h-12zM174 96h12v6h-12z"></path></g>
+<path d="M170 36C186 92 158 134 84 142C70 143 56 136 44 126V170H220V36Z" fill="@C.Line" opacity=".2"></path>
+<path d="M58 78C62 58 80 44 100 42C84 50 72 62 68 78C66 86 56 86 58 78Z" fill="#FFFFFF" opacity=".5"></path>
+</g>
+<path d="M116 34C150 32 178 50 186 80C189 92 194 100 206 107C198 109 193 112 190 115C193 121 197 126 203 130C191 133 181 132 174 131C160 147 138 153 116 153C94 153 72 147 58 131C51 132 41 133 29 130C35 126 39 121 42 115C39 112 34 109 26 107C38 100 43 92 46 80C54 50 82 32 116 34Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path display="@Show("hair")" d="M96 38C92 26 96 16 104 8C105 16 108 21 113 24C114 14 121 6 132 3C128 11 129 17 133 22C137 17 143 15 150 16C143 22 139 29 138 38C126 44 108 44 96 38Z" fill="@C.Hair" stroke="@C.Line" stroke-width="4"></path>
+<path display="@Show("hair")" d="M98 39C108 45 126 45 136 39" fill="none" stroke="@C.Hair" stroke-width="6"></path>
+<path d="M50 120C40 116 28 115 14 118M52 127C42 128 32 132 22 139M182 120C192 116 204 115 218 118M180 127C190 128 200 132 210 139" stroke="@C.Line" stroke-width="2.500" fill="none"></path>
+<ellipse cx="116" cy="138" rx="17" ry="10" fill="@C.Muz"></ellipse><ellipse cx="102" cy="125" rx="19" ry="14" fill="@C.Muz"></ellipse><ellipse cx="130" cy="125" rx="19" ry="14" fill="@C.Muz"></ellipse>
+<g display="@Show("open")">
+<g class="mc-blink">
+<path d="M71 106C62 84 72 62 92 61C107 61 111 80 107 101C105 114 79 118 71 106Z" fill="#FFFFFF"></path><path d="M161 106C170 84 160 62 140 61C125 61 121 80 125 101C127 114 153 118 161 106Z" fill="#FFFFFF"></path>
+<g clip-path="url(#mt-eyes)">
+<g transform="@C.Gl"><ellipse cx="93" cy="91" rx="14.500" ry="19" fill="@C.Iris"></ellipse><ellipse cx="93" cy="91" rx="14.500" ry="19" fill="url(#mt-iris)" stroke="#14122B" stroke-width="2"></ellipse><ellipse cx="94" cy="90" rx="7" ry="11" fill="#0E0C22"></ellipse><ellipse cx="87" cy="81" rx="5.500" ry="7" fill="#FFFFFF"></ellipse><circle cx="99" cy="101" r="3" fill="#FFFFFF"></circle></g>
+<g transform="@C.Gr"><ellipse cx="139" cy="91" rx="14.500" ry="19" fill="@C.Iris"></ellipse><ellipse cx="139" cy="91" rx="14.500" ry="19" fill="url(#mt-iris)" stroke="#14122B" stroke-width="2"></ellipse><ellipse cx="138" cy="90" rx="7" ry="11" fill="#0E0C22"></ellipse><ellipse cx="133" cy="81" rx="5.500" ry="7" fill="#FFFFFF"></ellipse><circle cx="145" cy="101" r="3" fill="#FFFFFF"></circle></g>
+<path d="M60 58H114V72C100 66 82 68 66 84ZM172 58H118V72C132 66 150 68 166 84Z" fill="#4B3A7A" opacity=".25"></path>
+<g display="@Show("lids")"><path d="M56 50H114V84L64 88ZM176 50H118V84L168 88Z" fill="@C.Lid"></path><path d="M62 88L114 84M170 88L118 84" stroke="@C.Line" stroke-width="5"></path></g>
+</g>
+<path d="M71 106C62 84 72 62 92 61C107 61 111 80 107 101C105 114 79 118 71 106Z" fill="none" stroke="@C.Line" stroke-width="3"></path><path d="M161 106C170 84 160 62 140 61C125 61 121 80 125 101C127 114 153 118 161 106Z" fill="none" stroke="@C.Line" stroke-width="3"></path>
+<path display="@Show("arch")" d="M68 80C72 66 82 60 92 61C102 61 107 69 108 80M164 80C160 66 150 60 140 61C130 61 125 69 124 80" fill="none" stroke="@C.Line" stroke-width="5.500"></path>
+<path display="@Show("lash")" d="M66 78L55 75M70 70L60 64M166 78L177 75M162 70L172 64" stroke="@C.Line" stroke-width="4"></path>
+</g></g>
+<path display="@Show("asleep")" d="M68 96C74 108 98 108 106 95M164 96C158 108 134 108 126 95" fill="none" stroke="@C.Smile" stroke-width="6"></path>
+<path display="@Show("happy")" d="M70 98C76 74 100 72 108 96M162 98C156 74 132 72 124 96" fill="none" stroke="@C.Smile" stroke-width="6.500"></path>
+<g display="@Show("mouth")"><path d="M106 130C107 145 125 145 126 130Q120 133 116 127Q112 133 106 130Z" fill="#7A1F3D" stroke="@C.Line" stroke-width="3"></path><path d="M110 138Q116 133 122 138Q116 143 110 138Z" fill="#FF7FA0"></path></g>
+<path display="@Show("blep")" d="M110 130C109 144 123 144 122 130Q118 131 116 127Q114 131 110 130Z" fill="#FF7FA0" stroke="@C.Line" stroke-width="3"></path>
+<g display="@Show("eat")" class="mc-fish"><path d="M110 131C111 142 109 150 104 160C112 157 117 158 121 163C125 156 130 154 137 154C130 148 126 141 126 131Z" fill="#6FD0FF" stroke="#3A2060" stroke-width="3.500"></path><path d="M115 139L117 150M121 138L125 147" stroke="#3A2060" stroke-width="2"></path></g>
+<path d="M116 120V126M116 126C113 134 102 133 99 126M116 126C119 134 130 133 133 126" fill="none" stroke="@C.Line" stroke-width="3.500"></path>
+<path d="M106 112C109 107 123 107 126 112C125 118 120 121 116 122C112 121 107 118 106 112Z" fill="@C.Nose" stroke="@C.Line" stroke-width="3"></path><path d="M111 112H115" stroke="#FFFFFF" stroke-width="2.500"></path>
+</g>
+<g display="@Show("glasses")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g fill="none" stroke-width="9"><circle cx="85" cy="88" r="26"></circle><circle cx="147" cy="88" r="26"></circle><path d="M111 84Q116 80 121 84M59 84L44 78M173 84L188 78"></path></g><g fill="none" stroke="#E9A84C" stroke-width="4"><circle cx="85" cy="88" r="26"></circle><circle cx="147" cy="88" r="26"></circle><path d="M111 84Q116 80 121 84M59 84L44 78M173 84L188 78"></path></g></g>
+
+
+<g display="@Show("daisyclip")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(66 50)"><g fill="#FFFFFF" stroke-width="3"><ellipse cx="0" cy="-13" rx="7" ry="10" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-13" rx="7" ry="10" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-13" rx="7" ry="10" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-13" rx="7" ry="10" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-13" rx="7" ry="10" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-13" rx="7" ry="10" transform="rotate(300)"></ellipse></g><circle r="8" fill="#FFC93A" stroke-width="3"></circle></g></g>
+<g display="@Show("earbow")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(166 46) rotate(24)"><path d="M0 0C-10 -16 -28 -16 -28 -2C-28 14 -10 14 0 0C10 14 28 14 28 -2C28 -16 10 -16 0 0Z" fill="#E8344E"></path><path d="M-20 -3Q-12 -5 -6 0M20 -3Q12 -5 6 0" fill="none" stroke-width="2.500"></path><rect x="-6" y="-8" width="12" height="16" rx="5" fill="#FF6B7D"></rect></g></g>
+<g display="@Show("beanie")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M62 56C62 24 88 10 116 10C144 10 170 24 170 56Z" fill="#5BB8F0"></path><path d="M88 52C88 32 96 20 106 14M144 52C144 32 136 20 126 14M116 14V52" fill="none" stroke="#2E86C9" stroke-width="3"></path><path d="M58 50C80 38 152 38 174 50C178 58 176 68 172 70C150 58 82 58 60 70C56 68 54 58 58 50Z" fill="#FFF3DD"></path><path d="M78 48V58M97 44V54M116 43V53M135 44V54M154 48V58" stroke="#D9B98A" stroke-width="3"></path><circle cx="116" cy="10" r="10" fill="#FFF3DD"></circle></g>
+<g display="@Show("party")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M116 8L142 54C128 60 104 60 90 54Z" fill="#FFD83D"></path><path d="M106 26L125 24M98 41L134 38" stroke="#E8344E" stroke-width="6"></path><path d="M116 8L142 54C128 60 104 60 90 54Z" fill="none"></path><circle cx="116" cy="9" r="8" fill="#5BB8F0"></circle></g>
+
+
+
+
+</g></g>
+<g display="@Show("eat")" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 214H172L160 247C158 253 74 253 72 247Z" fill="#35C2FF" stroke="#3A2060" stroke-width="5"></path><path d="M150 214H172L160 247C158 251 146 252 136 252C146 242 150 230 150 214Z" fill="#3A2060" opacity=".2"></path>
+<path d="M70 212C74 200 88 202 92 198C98 190 112 196 116 194C124 188 134 196 140 199C150 198 158 202 162 212Z" fill="#C8742E" stroke="#3A2060" stroke-width="4"></path><path d="M86 207H86.100M102 202H102.100M118 206H118.100M134 204H134.100M148 208H148.100" stroke="#FFD08A" stroke-width="6"></path>
+<rect x="54" y="209" width="124" height="11" rx="5.500" fill="#8FE3FF" stroke="#3A2060" stroke-width="4.500"></rect>
+<path d="M92 235C100 224 118 224 126 235L138 227V243L126 235C118 246 100 246 92 235Z" fill="#FFFFFF" stroke="#3A2060" stroke-width="3.500"></path><path d="M102 233H102.100" stroke="#3A2060" stroke-width="4.500"></path>
+</g>
+<g display="@Show("sleep")" stroke-linecap="round" stroke-linejoin="round">
+<path d="M226 200C240 226 226 250 194 253C160 256 132 255 112 252C98 249 98 234 112 233C142 234 172 236 194 224Z" fill="@C.Fur"></path><g clip-path="url(#mt-zt)"><path d="M90 224H134L142 236L132 246L138 258H90Z" fill="@C.Tip"></path><path display="@Show("stripes")" d="M242 206L212 216L240 226ZM214 256L200 226L194 256ZM172 258L166 230L156 258Z" fill="@C.Mark"></path><path d="M240 214C222 242 170 246 100 244V260H240Z" fill="@C.Line" opacity=".2"></path></g><path d="M226 200C240 226 226 250 194 253C160 256 132 255 112 252C98 249 98 234 112 233C142 234 172 236 194 224Z" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M40 250C34 238 46 231 60 231C74 231 84 238 80 250Z" fill="@C.Fur"></path><g clip-path="url(#mt-zp)"><path d="M30 226H90V256H30Z" fill="@C.Paw"></path></g><path d="M40 250C34 238 46 231 60 231C74 231 84 238 80 250Z" fill="none" stroke="@C.Line" stroke-width="4.5"></path>
+<path d="M55 243V249M66 243V249" fill="none" stroke="@C.Toe" stroke-width="3"></path><g fill="none" stroke="#3A2060" stroke-width="5"><path class="mc-z1" d="M214 62H225L214 74H225"></path><path class="mc-z2" d="M203 36H219L203 52H219"></path><path class="mc-z3" d="M213 6H233L213 26H233" stroke-width="5.500"></path></g>
+</g>
+<g display="@Show("play")" stroke-linecap="round" stroke-linejoin="round">
+<g class="mc-pat">
+<path d="M78 208C64 214 56 218 48 219C36 219 32 230 40 236C56 240 80 236 98 228Z" fill="@C.Fur"></path><g clip-path="url(#mt-pl1)"><path d="M26 210H62L56 218L63 226L56 232L62 242H26Z" fill="@C.Paw"></path></g><path d="M80 212C66 216 56 218 48 219C36 219 32 230 40 236C56 240 80 236 98 228" fill="none" stroke="@C.Line" stroke-width="5"></path>
+</g>
+<path d="M108 212C96 224 82 231 68 231C54 230 48 243 57 249C84 254 126 250 148 230C160 216 148 202 134 202Z" fill="@C.Fur"></path><g clip-path="url(#mt-pl2)"><path d="M44 224H88L80 232L88 239L80 246L86 256H44Z" fill="@C.Paw"></path><path d="M50 256C90 256 120 246 150 228V256Z" fill="@C.Line" opacity=".2"></path></g><path d="M98 221C88 227 78 231 68 231C54 230 48 243 57 249C84 254 126 250 148 230" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M60 239H67M60 245H67" fill="none" stroke="@C.Toe" stroke-width="3"></path><g class="mc-yarn"><circle cx="25" cy="235" r="16" fill="#FF5FB0" stroke="#3A2060" stroke-width="4.500"></circle><path d="M14 228Q26 226 36 240M12 236Q22 234 30 247M22 221Q34 224 39 234" fill="none" stroke="#3A2060" stroke-width="2.500"></path><path d="M16 228L20 225" stroke="#FFFFFF" stroke-width="4"></path></g><path d="M10 243C2 246 4 252 14 252H34" fill="none" stroke="#3A2060" stroke-width="6"></path><path d="M10 243C2 246 4 252 14 252H34" fill="none" stroke="#FF5FB0" stroke-width="2.500"></path>
+</g>
+<g display="@Show("cheer")" stroke-linecap="round" stroke-linejoin="round">
+<g class="mc-bounce">
+<g class="mc-armL">
+<path d="M98 160C84 166 68 160 58 148C54 138 46 130 36 132C22 136 20 152 30 160C44 178 68 192 96 188Z" fill="@C.Fur"></path><g clip-path="url(#mt-ca)"><path d="M10 120H60L62 144L52 143L48 153L39 153L36 166H10Z" fill="@C.Paw"></path><path display="@Show("stripes")" d="M66 150L64 174L78 158Z" fill="@C.Mark"></path></g><path d="M88 163C76 162 66 157 58 148C54 138 46 130 36 132C22 136 20 152 30 160C44 178 66 190 90 188" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M32 141L38 146M40 136L44 143" fill="none" stroke="@C.Toe" stroke-width="3"></path></g>
+<g class="mc-armR">
+<path d="M134 160C148 166 164 160 174 148C178 138 186 130 196 132C210 136 212 152 202 160C188 178 164 192 136 188Z" fill="@C.Fur"></path><g clip-path="url(#mt-cz)"><path d="M222 120H172L170 144L180 143L184 153L193 153L196 166H222Z" fill="@C.Paw"></path><path display="@Show("stripes")" d="M166 150L168 174L154 158Z" fill="@C.Mark"></path><path d="M132 178C164 180 190 168 212 140V200H132Z" fill="@C.Line" opacity=".2"></path></g><path d="M144 163C156 162 166 157 174 148C178 138 186 130 196 132C210 136 212 152 202 160C188 178 166 190 142 188" fill="none" stroke="@C.Line" stroke-width="5"></path>
+<path d="M200 141L194 146M192 136L188 143" fill="none" stroke="@C.Toe" stroke-width="3"></path></g>
+</g>
+<path class="mc-burst" d="M14 116L6 106M28 110L26 98M218 116L226 106M204 110L206 98" stroke="#FFFFFF" stroke-width="9"></path><path d="M14 116L6 106M28 110L26 98M218 116L226 106M204 110L206 98" class="mc-burst" stroke="#E0218A" stroke-width="4.500"></path>
+</g>
+
+<g transform="@SidePosition"><g display="@Show("yarn")" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M62 242C76 250 88 238 98 246" fill="none" stroke-width="8"></path><path d="M62 242C76 250 88 238 98 246" fill="none" stroke="#FF7FA8"></path><circle cx="46" cy="224" r="24" fill="#FF7FA8"></circle><path d="M25 214Q46 208 66 232M29 206Q52 200 70 222M34 244Q28 222 42 201M46 247Q40 226 54 202" fill="none" stroke-width="3"></path><path d="M29 216C31 211 33 209 36 207" fill="none" stroke="#FFFFFF" stroke-width="4"></path></g>
+<g display="@Show("mouse")" transform="translate(9 0)" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M20 238C6 236 6 218 18 216" fill="none" stroke-width="8"></path><path d="M20 238C6 236 6 218 18 216" fill="none" stroke="#FF9EB8" stroke-width="3"></path><path d="M18 246C16 220 40 208 62 222C74 230 80 238 82 242Q80 247 74 247Z" fill="#A9AFC0"></path><circle cx="50" cy="218" r="9" fill="#FFC4D6"></circle><circle cx="68" cy="233" r="2.800" fill="#3A2060" stroke="none"></circle><circle cx="82" cy="241" r="3" fill="#FF7FA8" stroke-width="2.500"></circle><path d="M26 230C28 226 31 223 35 221" fill="none" stroke="#FFFFFF" stroke-width="4"></path></g>
+<g display="@Show("wand")" transform="translate(9 0)" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M70 246L34 178" stroke-width="8"></path><path d="M70 246L34 178" stroke="#E9BC85" stroke-width="3"></path><path d="M34 180C22 178 12 168 12 154C24 156 34 166 34 180Z" fill="#5BB8F0" stroke-width="3.500"></path><path d="M34 180C26 168 28 154 38 146C46 156 44 170 34 180Z" fill="#FF7FA8" stroke-width="3.500"></path><path d="M34 180C22 188 10 186 4 180C12 172 26 172 34 180Z" fill="#FFD83D" stroke-width="3.500"></path><circle cx="35" cy="184" r="7" fill="#FFC93A" stroke-width="3.500"></circle><path d="M28 183H42M35 187V189" stroke-width="2.500"></path></g>
+<g display="@Show("kicker")" transform="translate(9 0)" stroke="#3A2060" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 230C18 212 46 208 62 224L80 212C76 222 77 234 82 244L62 236C46 250 18 248 10 230Z" fill="#FF8F4D"></path><path d="M34 216Q42 230 34 243M47 217Q54 230 47 242" fill="none" stroke-width="3"></path><circle cx="21" cy="227" r="2.800" fill="#3A2060" stroke="none"></circle></g>
+
+</g>
+</svg>
+
+@code {
+    [Parameter] public string Breed { get; set; } = "orange";
+    [Parameter] public string Pose { get; set; } = "sit";   // sit, loaf, sleep, eat, play, cheer
+    [Parameter] public bool Happy { get; set; }
+    [Parameter] public IReadOnlyList<string> Items { get; set; } = [];
+    [Parameter] public bool Still { get; set; }             // no blinking or swishing
+    [Parameter] public string Only { get; set; } = "";      // draw one item, for the shop
+
+    private CatColors C => CatColors.For(Breed);
+    private string Label => Only != "" ? Only : $"{Breed} cat";
+
+    private static readonly string[] Order =
+        ["tuxedo", "orange", "tabby", "ragdoll", "black", "calico", "siamese", "glitch"];
+    private string Motion => Only != "" || Still ? "" : $"mc-go mc-{Pose} mc-d{Array.IndexOf(Order, Breed)}";
+
+    private string Show(string part) => IsVisible(part) ? "inline" : "none";
+
+    private bool IsVisible(string part)
+    {
+        if (Only != "") return part == Only;
+
+        var asleep = Pose == "sleep";
+        var smiling = !asleep && (Happy || Pose is "cheer" or "eat");
+        var calm = Breed is "ragdoll" or "black";
+        var mouth = Pose is "play" or "cheer" || (Pose == "sit" && !calm && Breed != "orange");
+
+        return part switch
+        {
+            "cat" => true,
+            "sit" or "loaf" or "sleep" or "eat" or "play" or "cheer" => Pose == part,
+            "orange" or "calico" or "ragdoll" or "siamese" or "glitch" => Breed == part,
+            "stripes" => Breed is "orange" or "tabby",
+            "blaze" => Breed is "tuxedo" or "ragdoll",
+            "lids" => calm,
+            "arch" => !calm,
+            "lash" => Breed == "calico",
+            "asleep" => asleep,
+            "happy" => smiling,
+            "open" => !asleep && !smiling,
+            "mouth" => mouth,
+            "blep" => Breed == "orange" && !mouth && Pose != "eat",
+            "hair" => !Items.Contains("beanie") && !Items.Contains("party"),
+            _ => Items.Contains(part) && !HiddenByPose(part),
+        };
+    }
+
+    // Collars and toys do not fit the lying down poses.
+    private bool HiddenByPose(string part) =>
+        Pose is "sleep" or "play" &&
+        Catalog.Items.Any(i => i.Id == part && i.Slot is "neck" or "side");
+
+    private string HeadPosition => Pose switch
+    {
+        _ when Only != "" => "",
+        "loaf" => "translate(-2 42) rotate(-4 116 92)",
+        "sleep" => "translate(-6 84) rotate(-6 116 92)",
+        "eat" => "translate(0 24)",
+        "play" => "translate(-6 65) rotate(-6 116 92)",
+        "cheer" => "translate(0 2) rotate(3 116 92)",
+        _ => "translate(2 7) rotate(-4 116 92)",
+    };
+
+    private string NeckPosition => Only != "" ? "" : Pose switch
+    {
+        "loaf" => "translate(-4 34)", "eat" => "translate(0 16)", _ => "",
+    };
+
+    private string SidePosition => Only != "" ? "" : Pose switch
+    {
+        "loaf" => "translate(-12 2)", "eat" => "translate(-14 2)", "cheer" => "translate(-14 0)", _ => "translate(-8 0)",
+    };
+
+    private string ViewBox => Only switch
+    {
+        "bell" => "66 138 100 70", "tag" => "66 138 100 80", "studs" => "66 138 100 56",
+        "bowtie" => "70 142 92 64", "bandana" => "66 138 100 90", "ribbon" => "70 142 92 84",
+        "scarf" => "62 134 108 102", "daisyclip" => "36 20 60 60", "earbow" => "132 18 68 56",
+        "beanie" => "48 -4 136 80", "party" => "78 -3 76 66", "glasses" => "36 54 160 68",
+        "yarn" => "16 194 88 60", "mouse" => "13 200 88 54", "wand" => "7 140 80 112",
+        "kicker" => "11 202 88 54", _ => "0 0 240 260",
+    };
+}

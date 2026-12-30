@@ -1,0 +1,10 @@
+@inherits GameScreen
+
+<header class="bar">
+    <div class="logo">Meowtine</div>
+    <a class="ic" href="/settings" aria-label="Settings"><Icon Name="settings" /></a>
+    <div class="fish" role="img" aria-label="@(Game.Fish < 0 ? $"{-Game.Fish} fish below zero" : $"{Game.Fish} fish")">
+        <svg width="24" height="15" viewBox="0 0 24 15" aria-hidden="true"><path d="M1 2L7 6C11 0 20 1 23 7.5C20 14 11 15 7 9L1 13Z" fill="#48C7F4" stroke="#1D2A5E" stroke-width="1.8" stroke-linejoin="round" /><circle cx="18" cy="6" r="1.5" fill="#1D2A5E" /></svg>
+        <span>@Game.Fish</span>
+    </div>
+</header>

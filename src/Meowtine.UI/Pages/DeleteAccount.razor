@@ -1,0 +1,37 @@
+@page "/account/delete"
+@inherits AccountScreen
+
+<PageTitle>Delete your account? | Meowtine</PageTitle>
+
+<div class="pg">
+    <BackButton OnClick="GoBack" />
+    <Heading>Delete your account?</Heading>
+    <div class="card" style="display: flex; justify-content: center; background: var(--soft)">
+        <div style="flex: none; width: 130px; height: 141px"><Cat Breed="@Game.Save.ActiveBreed" Pose="loaf" /></div>
+    </div>
+    <p>This removes @Game.CatName, your habits, your paw prints and your fish. You can't undo it.</p>
+    <ErrorText Text="@formError" Card="true" />
+    <form class="form" novalidate @onsubmit="Delete">
+        <PasswordField @bind-Value="password" Label="Your password" Error="@passwordError" Hint="Enter it so we know it's you." />
+        <button type="submit" class="b3" disabled="@busy">Delete my account</button>
+    </form>
+    <button type="button" class="b2" @onclick="GoBack">Keep my account</button>
+</div>
+
+@code {
+    private void GoBack() => Nav.NavigateTo("/account");
+
+    private async Task Delete()
+    {
+        if (busy) return;
+
+        passwordError = AccountRules.CheckPassword(password);
+        if (passwordError != "") return;
+
+        var name = Game.CatName;
+        if (!await SendAsync(() => Account.DeleteAsync(password))) return;
+
+        await State.ForgetAsync($"Your account is deleted. Thanks for looking after {name}.");
+        Nav.NavigateTo("/welcome");
+    }
+}

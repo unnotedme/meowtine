@@ -1,0 +1,27 @@
+@page "/done"
+@layout BareLayout
+@inherits GameScreen
+
+<PageTitle>All done | Meowtine</PageTitle>
+
+<div class="scroll">
+    <div class="pg">
+        <Heading>All done for today</Heading>
+        <Burst><Cat Breed="@Game.Save.ActiveBreed" Pose="cheer" Items="@Game.Wearing" /></Burst>
+        <p><strong style="color: var(--berry)">@Game.CatName:</strong> @Game.Cat.AllDone</p>
+        <p>You finished @Plural(Game.DueOn(Today).Count, "habit").</p>
+        <div class="grow"></div>
+        <div class="ft">
+            <a class="b1" href="/shop">@(Game.Fish > 0 ? $"Spend your {Game.Fish} fish" : "Visit the shop")</a>
+            <a class="b2" href="/">Back to @Game.CatName's room</a>
+        </div>
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (!Game.AllDoneOn(Today)) Nav.NavigateTo("/", replace: true);
+    }
+}

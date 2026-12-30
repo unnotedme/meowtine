@@ -1,0 +1,166 @@
+@page "/welcome"
+@layout BareLayout
+@inherits GameScreen
+
+<PageTitle>Welcome to Meowtine</PageTitle>
+
+@* The key makes every step start at the top. *@
+<div class="scroll" @key="step">
+    @if (step == Step.Hello)
+    {
+        <div class="pg" style="padding: 0">
+            <div class="stage">
+                <div class="fill"><Room Items="@Sky" /></div>
+                <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; align-items: flex-end; line-height: 0">
+                    <div style="flex: none; width: 132px; height: 143px; margin-right: -26px"><Cat Breed="tabby" Pose="loaf" Items="@Bowtie" /></div>
+                    <div style="flex: none; width: 172px; height: 186px; position: relative; z-index: 1"><Cat Breed="orange" Pose="cheer" Items="@Bell" /></div>
+                    <div style="flex: none; width: 132px; height: 143px; margin-left: -26px"><Cat Breed="black" Items="@Bandana" /></div>
+                </div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 24px">
+                <Heading Style="font-size: 42px">Meowtine</Heading>
+                <p style="font-size: 18px">Look after your habits, and a cat looks after you.</p>
+                @if (State.Notice != "")
+                {
+                    <div class="card" role="status">@State.Notice</div>
+                }
+                <div class="grow"></div>
+                @if (State.Email is null)
+                {
+                    <a class="b1" href="/register">Create an account</a>
+                    <a class="b2" href="/login">Log in</a>
+                    <button type="button" class="tx" style="align-self: center" @onclick="() => step = Step.Cat">Try it without an account</button>
+                }
+                else
+                {
+                    <button type="button" class="b1" @onclick="() => step = Step.Cat">Choose your cat</button>
+                }
+            </div>
+        </div>
+    }
+    else if (step == Step.Ready)
+    {
+        <div class="pg">
+            <Heading TakeFocus="true">@Game.CatName has moved in</Heading>
+            <div class="stage banner">
+                <div class="fill"><Room Items="@Game.RoomItems" /></div>
+                <div class="kitty"><Cat Breed="@breed" Pose="cheer" /></div>
+            </div>
+            <p>Finish a habit to earn @Game.FishPerHabit fish. Spend them on outfits and things for the room.</p>
+            <p>You have <strong>@Game.Fish fish</strong> to start with.</p>
+            <div class="grow"></div>
+            <div class="ft"><a class="b1" href="/">Go to @Game.CatName's room</a></div>
+        </div>
+    }
+    else
+    {
+        <form class="pg" @onsubmit="Next">
+            <BackButton OnClick="() => step--" />
+            <div>
+                <div class="sm" style="margin-bottom: 6px">Step @((int)step) of 3</div>
+                <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px">
+                    @for (var i = 1; i <= 3; i++)
+                    {
+                        <div style="height: 10px; border: 2px solid var(--ink); border-radius: 5px; background: var(@(i <= (int)step ? "--on" : "--card"))"></div>
+                    }
+                </div>
+            </div>
+
+            @if (step == Step.Cat)
+            {
+                <Heading TakeFocus="true">Choose your cat</Heading>
+                <CatPicker @bind-Picked="breed" />
+            }
+            else if (step == Step.Name)
+            {
+                <Heading TakeFocus="true">Name your cat</Heading>
+                <div class="card" style="display: flex; justify-content: center; background: var(--soft)">
+                    <div style="flex: none; width: 200px; height: 217px"><Cat Breed="@breed" /></div>
+                </div>
+                <div>
+                    <label class="lb" for="cat-name">Your cat's name</label>
+                    <input id="cat-name" class="f" type="text" maxlength="12" autocomplete="off" @bind="name" @bind:event="oninput" />
+                </div>
+                <p class="sm">Up to 12 letters. You can change it later.</p>
+            }
+            else
+            {
+                <Heading TakeFocus="true">Pick your first habits</Heading>
+                <p>Two or three is plenty. You can add your own later.</p>
+                <div style="display: flex; flex-direction: column; gap: 8px">
+                    @foreach (var idea in Ideas)
+                    {
+                        <button type="button" class="opt" role="checkbox" aria-checked="@YesNo(picked.Contains(idea))" @onclick="() => Flip(idea)">
+                            <span class="bx">
+                                @if (picked.Contains(idea))
+                                {
+                                    <Icon Name="check" Size="20" />
+                                }
+                            </span>
+                            <span>@idea</span>
+                        </button>
+                    }
+                </div>
+            }
+
+            <div class="grow"></div>
+            <div class="ft"><button type="submit" class="b1" disabled="@Stuck">@NextText</button></div>
+        </form>
+    }
+</div>
+
+@code {
+    private enum Step { Hello, Cat, Name, Habits, Ready }
+
+    private static readonly string[] Sky = ["clouds", "lime"], Bowtie = ["bowtie"], Bell = ["bell"], Bandana = ["bandana"];
+    private static readonly string[] Ideas =
+    [
+        "Drink water", "Make the bed", "Walk outside", "Read 10 pages",
+        "Stretch for 5 minutes", "Tidy for 5 minutes", "Message a friend", "Lights out by 11",
+    ];
+
+    private Step step = Step.Hello;
+    private string breed = "orange";
+    private string name = "";
+    private readonly HashSet<string> picked = ["Drink water", "Walk outside"];
+
+    private bool Locked => Game.IsLocked(Catalog.BreedById(breed));
+
+    private bool Stuck => step == Step.Cat ? Locked : step == Step.Name && string.IsNullOrWhiteSpace(name);
+
+    private string NextText => step switch
+    {
+        Step.Cat => Locked ? $"Unlocks after {Game.HabitsForGlitch} habits" : $"Choose {Catalog.BreedById(breed).Name}",
+        Step.Name => Stuck ? "Name your cat first" : $"Adopt {name.Trim()}",
+        _ => picked.Count == 0 ? "Skip for now" : $"Start with {Plural(picked.Count, "habit")}",
+    };
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (State.HasCat) Nav.NavigateTo("/", replace: true); // already adopted
+        else if (State.Email is not null) step = Step.Cat;    // just made an account
+    }
+
+    // Add returns false if it was already there, so take it out instead.
+    private void Flip(string idea)
+    {
+        if (!picked.Add(idea)) picked.Remove(idea);
+    }
+
+    private async Task Next()
+    {
+        if (Stuck) return;
+
+        if (step == Step.Habits)
+        {
+            await State.DoAsync(game =>
+            {
+                game.ChooseCat(breed, name);
+                foreach (var idea in Ideas.Where(picked.Contains)) game.SaveHabit(null, idea, Days.Every, napping: false);
+            });
+        }
+
+        step++;
+    }
+}

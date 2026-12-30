@@ -1,0 +1,17 @@
+@* One, two or three fish, for the market. *@
+<svg width="64" height="52" viewBox="0 0 64 52" aria-hidden="true" style="flex: none">
+    @foreach (var (x, y, color) in Spots.Take(Count))
+    {
+        <g transform="translate(@x @y) scale(1.5)">
+            <path d="M1 2L7 6C11 0 20 1 23 7.5C20 14 11 15 7 9L1 13Z" fill="@color" stroke="#1D2A5E" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="18" cy="6" r="1.5" fill="#1D2A5E" />
+        </g>
+    }
+</svg>
+
+@code {
+    [Parameter] public int Count { get; set; } = 1;
+
+    private static readonly (int X, int Y, string Color)[] Spots =
+        [(14, 15, "#48C7F4"), (2, 28, "#FF8FC0"), (26, 1, "#B6E84A")];
+}

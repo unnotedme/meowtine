@@ -1,0 +1,12 @@
+@if (Text != "")
+{
+    <div id="@Id" class="@(Card ? "card er" : "er")" role="alert" style="@(Card ? "margin: 0; border-color: var(--berry)" : null)">
+        <Icon Name="warning" Size="20" /><span>@Text</span>
+    </div>
+}
+
+@code {
+    [Parameter] public string Text { get; set; } = "";
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public bool Card { get; set; }
+}

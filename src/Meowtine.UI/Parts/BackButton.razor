@@ -1,0 +1,7 @@
+<button type="button" class="tx" style="align-self: flex-start; margin-left: -4px" @onclick="OnClick">
+    <Icon Name="back" Size="20" />Back
+</button>
+
+@code {
+    [Parameter] public EventCallback OnClick { get; set; }
+}

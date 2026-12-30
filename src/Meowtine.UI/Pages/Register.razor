@@ -1,0 +1,47 @@
+@page "/register"
+@layout BareLayout
+@inherits AccountScreen
+
+<PageTitle>Create an account | Meowtine</PageTitle>
+
+<div class="scroll">
+    <div class="pg">
+        <BackButton OnClick="@(() => Nav.NavigateTo(State.HasCat ? "/settings" : "/welcome"))" />
+        <Heading>Create an account</Heading>
+        <p>It backs up your cat, your habits and your fish.</p>
+        <ErrorText Text="@formError" Card="true" />
+
+        <form class="form" novalidate @onsubmit="Create">
+            <EmailField @bind-Value="email" Error="@emailError" />
+            <PasswordField @bind-Value="password" Error="@passwordError" Hint="@NewPasswordHint" IsNew="true" />
+            <button type="submit" class="b1" disabled="@busy">@(busy ? "Creating account…" : "Create account")</button>
+        </form>
+
+        <div class="grow"></div>
+        <a class="b2" href="/login">I already have an account</a>
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (State.Email is not null) Nav.NavigateTo("/", replace: true); // already has one
+    }
+
+    private async Task Create()
+    {
+        if (busy) return;
+
+        emailError = AccountRules.CheckEmail(email);
+        passwordError = AccountRules.CheckNewPassword(password);
+        if (emailError != "" || passwordError != "") return;
+
+        var address = email.Trim();
+        if (!await SendAsync(() => Account.RegisterAsync(address, password))) return;
+        if (!await SendAsync(() => Account.LogInAsync(address, password))) return;
+
+        await State.LoggedInAsync(address);
+        Nav.NavigateTo(State.HasCat ? "/settings" : "/welcome");
+    }
+}

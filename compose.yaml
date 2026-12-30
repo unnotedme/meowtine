@@ -1,0 +1,23 @@
+# The database for working on Meowtine. It only listens on this computer.
+# Start it:  docker compose up -d
+# Stop it:   docker compose stop      (your accounts are kept)
+name: meowtine
+
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: meowtine
+      POSTGRES_PASSWORD: only-on-this-mac   # the online database gets a real one in stage 6
+      POSTGRES_DB: meowtine
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meowtine -h 127.0.0.1"]
+      interval: 2s
+      retries: 20
+
+volumes:
+  database:

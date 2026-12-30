@@ -1,0 +1,130 @@
+@page "/"
+@inherits GameScreen
+
+<PageTitle>Meowtine</PageTitle>
+
+<div class="stage">
+    <div class="fill"><Room Items="@Game.RoomItems" /></div>
+    <div class="@Hop kitty">
+        <Cat Breed="@Game.Save.ActiveBreed" Pose="@Pose" Happy="@happy" Items="@Game.Wearing" />
+        <button type="button" aria-label="Play with @Game.CatName" @onclick="Play"></button>
+    </div>
+    <div class="says" role="status"><strong style="color: var(--berry)">@Game.CatName:</strong> @(line ?? Game.Cat.Hello)</div>
+</div>
+
+<div class="pg" style="flex: none; padding: 14px 16px 20px">
+    @if (State.Email is not null && State.Backup == Backup.Offline)
+    {
+        <div class="card" role="status" style="display: flex; gap: 10px">
+            <Icon Name="offline" />
+            <span><strong>You're offline.</strong> Keep going. Your habits save on this device and sync later.</span>
+        </div>
+    }
+    else if (State.Backup == Backup.LoggedOut)
+    {
+        <div class="card" role="status">
+            <strong>Backup is paused.</strong> <a href="/login">Log in again</a> to keep your habits safe.
+        </div>
+    }
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px">
+        <Heading>Today</Heading>
+        <a class="b2" href="/habits/new"><Icon Name="plus" Size="20" />Add habit</a>
+    </div>
+
+    @if (Game.Habits.Count == 0)
+    {
+        <div class="card" style="padding: 20px 16px; text-align: center">
+            <strong style="font-size: 18px">No habits yet</strong>
+            <p style="margin: 6px 0 16px">Start with something small, like a glass of water.</p>
+            <a class="b1" href="/habits/new">Add your first habit</a>
+        </div>
+    }
+
+    @foreach (var group in Groups)
+    {
+        <section @key="group.Kind" class="card" style="padding: 0; overflow: hidden">
+            <h2 style="margin: 0; padding: 9px 14px; background: @group.Color; color: #1D2A5E; border-bottom: 2px solid var(--ink); font-size: 16px">@group.Habits.Count @group.Kind</h2>
+            @foreach (var habit in group.Habits)
+            {
+                var done = Game.IsDone(habit.Id, Today);
+                var due = habit.IsDueOn(Today);
+                <div @key="habit.Id" style="display: flex; align-items: center">
+                    <button type="button" class="hb" disabled="@(!due)" aria-pressed="@YesNo(done)" @onclick="() => Tick(habit)">
+                        <svg width="30" height="28" viewBox="0 0 26 24" aria-hidden="true" style="flex: none"><path d="M3 11L4 2L10 6H16L22 2L23 11C24 18 19 22 13 22C7 22 2 18 3 11Z" fill="@(done ? "#B6E84A" : "#E3E8F1")" stroke="#1D2A5E" stroke-width="2" stroke-linejoin="round" /><path d="@(done ? "M7 14Q9 11 11 14M15 14Q17 11 19 14" : "M7 13H11M15 13H19")" stroke="#1D2A5E" stroke-width="2" stroke-linecap="round" fill="none" /></svg>
+                        <span style="flex: 1; min-width: 0; overflow-wrap: anywhere">
+                            <span style="display: block">@habit.Name</span>
+                            <span class="sm" style="display: block; font-weight: 700; color: @(!due ? "var(--ink)" : done ? "#2F5200" : "var(--berry)")">@Note(habit, due, done)</span>
+                        </span>
+                    </button>
+                    <a class="ic" href="/habits/@habit.Id" aria-label="Edit @habit.Name"><Icon Name="edit" /></a>
+                </div>
+            }
+        </section>
+    }
+</div>
+
+@code {
+    private string? line;   // nothing yet means the cat says hello
+    private string? pose;
+    private bool happy;
+    private int beat;
+
+    private record Group(string Kind, string Color, List<Habit> Habits);
+
+    private string Pose => pose ?? (Game.AllDoneOn(Today) ? "sleep" : "sit");
+
+    // Two animations that look the same. Swapping between them makes the cat hop every time.
+    private string Hop => beat == 0 ? "" : $"hop-{beat % 2}";
+
+    private IEnumerable<Group> Groups
+    {
+        get
+        {
+            var due = Game.DueOn(Today);
+            var groups = new Group[]
+            {
+                new("to do", "#E4EAF3", due.Where(h => !Game.IsDone(h.Id, Today)).ToList()),
+                new("done and online", "#DDF3A8", due.Where(h => Game.IsDone(h.Id, Today)).ToList()),
+                new("away today", "#E4EAF3", Game.Habits.Except(due).ToList()),
+            };
+            return groups.Where(g => g.Habits.Count > 0);
+        }
+    }
+
+    private string Note(Habit habit, bool due, bool done)
+    {
+        if (habit.Napping) return "Napping";
+        if (!due) return habit.Days.ToText();
+        if (done) return "Done";
+        return Game.HasPaid(habit.Id, Today) ? "Not done yet" : $"Earns {Game.FishPerHabit} fish";
+    }
+
+    private async Task Tick(Habit habit)
+    {
+        var today = Today;
+        var hadGlitch = Game.GlitchUnlocked;
+        var earned = false;
+        await State.DoAsync(game => earned = game.Toggle(habit.Id, today));
+
+        happy = Game.IsDone(habit.Id, today);
+        pose = happy ? "eat" : "sit";
+        line = !happy ? "No problem. It can wait."
+            : Game.AllDoneOn(today) ? Game.Cat.AllDone
+            : Game.Cat.Yay;
+        beat = happy ? beat + 1 : 0;
+
+        // Celebrate only when fish were earned, so unticking and ticking again doesn't repeat it.
+        if (!earned) return;
+        if (!hadGlitch && Game.GlitchUnlocked) Nav.NavigateTo("/unlocked");
+        else if (Game.AllDoneOn(today)) Nav.NavigateTo("/done");
+    }
+
+    private void Play()
+    {
+        var playing = pose == "play";
+        pose = playing ? "sit" : "play";
+        line = playing ? "Phew. Good game." : "Yarn! Yarn! Yarn!";
+        happy = false;
+    }
+}

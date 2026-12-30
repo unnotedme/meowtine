@@ -1,0 +1,33 @@
+@* A card about the picked cat, then a grid with all of them. *@
+@inherits GameScreen
+
+<div class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+    <div style="flex: none; width: 118px; height: 128px"><Cat Breed="@Picked" /></div>
+    <div style="flex: 1 1 130px; min-width: 0">
+        <strong style="font-size: 20px">@Breed.Name</strong>
+        <div>@Breed.Trait</div>
+        <div style="margin-top: 6px; color: var(--berry); font-weight: 700">“@Breed.Hello”</div>
+    </div>
+</div>
+<div class="gr">
+    @foreach (var breed in Catalog.Breeds)
+    {
+        <button @key="breed.Id" type="button" class="tile" aria-pressed="@YesNo(breed.Id == Picked)"
+                @onclick="() => PickedChanged.InvokeAsync(breed.Id)">
+            @if (breed.Id == Picked)
+            {
+                <span class="ck"><Icon Name="check" Size="18" /></span>
+            }
+            <span style="display: block; width: 76px; height: 82px"><Cat Breed="@breed.Id" Still="true" /></span>
+            <span>@breed.Name</span>
+        </button>
+    }
+</div>
+
+@code {
+    // "Picked" with "PickedChanged" is what makes @bind-Picked work.
+    [Parameter] public string Picked { get; set; } = "orange";
+    [Parameter] public EventCallback<string> PickedChanged { get; set; }
+
+    private Breed Breed => Catalog.BreedById(Picked);
+}

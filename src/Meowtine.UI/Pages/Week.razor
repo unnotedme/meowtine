@@ -1,0 +1,53 @@
+@page "/week"
+@inherits GameScreen
+
+<PageTitle>This week | Meowtine</PageTitle>
+
+<div class="pg">
+    <Heading>This week</Heading>
+    <p>@(Prints == 0 ? "Finish a habit to leave your first paw print." : $"{Plural(Prints, "paw print")} so far.")</p>
+
+    @foreach (var habit in Game.Habits)
+    {
+        <section @key="habit.Id" class="card">
+            <h2 style="margin: 0 0 8px; font-size: 16px; overflow-wrap: anywhere">@habit.Name</h2>
+            <div role="img" aria-label="@Label(habit)" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px">
+                @foreach (var day in ThisWeek)
+                {
+                    var mark = Game.MarkFor(habit, day, Today);
+                    <div style="min-height: 58px; border-radius: 8px; background: @(mark == DayMark.Paw ? "#FFD3E7" : "#EDF1F7"); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7px 0 5px">
+                        <svg width="24" height="22" viewBox="0 0 22 20" aria-hidden="true">
+                            @if (mark == DayMark.Paw)
+                            {
+                                <g fill="#A8125F"><ellipse cx="11" cy="14" rx="6" ry="5" /><circle cx="3.5" cy="8.5" r="2.6" /><circle cx="8.3" cy="4" r="2.6" /><circle cx="13.7" cy="4" r="2.6" /><circle cx="18.5" cy="8.5" r="2.6" /></g>
+                            }
+                            else if (mark == DayMark.Nap)
+                            {
+                                <path d="M4 9H11L4 17H11M13 3H18L13 9H18" fill="none" stroke="#3F4B78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                            }
+                        </svg>
+                        <span class="sm" style="line-height: 1; font-weight: @(day == Today ? 700 : 400)">@day.ToString("dddd", English)[0]</span>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    <p>A Z is a nap day. Your cat slept in and nothing was lost.</p>
+</div>
+
+@code {
+    private static readonly System.Globalization.CultureInfo English = System.Globalization.CultureInfo.InvariantCulture;
+
+    private static List<DateOnly> ThisWeek =>
+        Enumerable.Range(0, 7).Select(DaysHelper.MondayOf(Today).AddDays).ToList();
+
+    private int Prints => Game.Habits.Sum(h => ThisWeek.Count(day => Game.IsDone(h.Id, day)));
+
+    private string Label(Habit habit)
+    {
+        var days = ThisWeek.Where(day => Game.IsDone(habit.Id, day)).Select(day => day.ToString("dddd", English));
+        var text = string.Join(", ", days);
+        return text == "" ? "Not done yet this week" : $"Done on {text}";
+    }
+}

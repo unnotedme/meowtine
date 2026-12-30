@@ -1,0 +1,114 @@
+@page "/habits/new"
+@page "/habits/{Id:guid}"
+@inherits GameScreen
+
+<PageTitle>@Title | Meowtine</PageTitle>
+
+<form class="pg" @onsubmit="Save">
+    <BackButton OnClick="GoHome" />
+    <Heading>@Title</Heading>
+
+    <div>
+        <label class="lb" for="name">Habit</label>
+        <input id="name" class="f" type="text" maxlength="28" autocomplete="off" @bind="name" @bind:event="oninput" />
+    </div>
+
+    <div role="group" aria-label="Repeat on">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-bottom: 6px">
+            <strong>Repeat on</strong><span>@days.ToText()</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 5px">
+            @foreach (var (day, full) in Week)
+            {
+                var on = days.HasFlag(day);
+                <button type="button" class="day" aria-pressed="@YesNo(on)" aria-label="@full" @onclick="() => days ^= day">
+                    <span>@full[0]</span>
+                    <span aria-hidden="true" style="height: 14px; line-height: 0">
+                        @if (on)
+                        {
+                            <Icon Name="check" Size="14" />
+                        }
+                    </span>
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="card" style="padding: 4px 14px">
+        <Switch Label="Let it nap" Note="Pause it and keep its paw prints." On="@napping" OnChange="on => napping = on" />
+    </div>
+
+    @if (asking)
+    {
+        <div class="card" role="alert" style="border-color: var(--berry)">
+            Delete this habit and all its paw prints? This can't be undone.
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px">
+                <button type="button" class="b2" @onclick="() => asking = false">Keep it</button>
+                <button type="button" class="b3" @onclick="Delete">Delete habit</button>
+            </div>
+        </div>
+    }
+    else if (Id is not null)
+    {
+        <button type="button" class="tx" style="align-self: center; color: var(--berry)" @onclick="() => asking = true">Delete habit</button>
+    }
+
+    <div class="grow"></div>
+    <div class="ft">
+        <button type="submit" class="b1" disabled="@Bad">
+            @(NoName ? "Name your habit first" : Bad ? "Pick at least one day" : Id is null ? "Add habit" : "Save changes")
+        </button>
+    </div>
+</form>
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+
+    private static readonly (Days Day, string Name)[] Week =
+    [
+        (Days.Mon, "Monday"), (Days.Tue, "Tuesday"), (Days.Wed, "Wednesday"), (Days.Thu, "Thursday"),
+        (Days.Fri, "Friday"), (Days.Sat, "Saturday"), (Days.Sun, "Sunday"),
+    ];
+
+    // Copies of the habit, so nothing changes until Save is pressed.
+    private string name = "";
+    private Days days = Days.Every;
+    private bool napping;
+    private bool asking;
+
+    private string Title => Id is null ? "New habit" : "Edit habit";
+    private bool NoName => string.IsNullOrWhiteSpace(name);
+    private bool Bad => NoName || days == Days.None;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (Id is null) return;
+
+        var habit = Game.Habits.FirstOrDefault(h => h.Id == Id);
+        if (habit is null)
+        {
+            GoHome(); // an old link to a habit that is gone
+            return;
+        }
+
+        name = habit.Name;
+        days = habit.Days;
+        napping = habit.Napping;
+    }
+
+    private async Task Save()
+    {
+        if (Bad) return;
+        await State.DoAsync(game => game.SaveHabit(Id, name, days, napping));
+        GoHome();
+    }
+
+    private async Task Delete()
+    {
+        await State.DoAsync(game => game.DeleteHabit(Id!.Value));
+        GoHome();
+    }
+
+    private void GoHome() => Nav.NavigateTo("/");
+}

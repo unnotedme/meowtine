@@ -1,0 +1,16 @@
+@* Used by most screens: top bar, the screen, then the tabs. *@
+@inherits LayoutComponentBase
+@inject NavigationManager Nav
+
+<Shell>
+    <TopBar />
+    <main class="scroll" @key="Nav.Uri">
+        @Body
+    </main>
+    <nav class="tabs" aria-label="Main">
+        <NavLink href="/" Match="NavLinkMatch.All"><Icon Name="home" />Home</NavLink>
+        <NavLink href="/shop"><Icon Name="shop" />Shop</NavLink>
+        <NavLink href="/week"><Icon Name="week" />Week</NavLink>
+        <NavLink href="/cats"><Icon Name="cats" />Cats</NavLink>
+    </nav>
+</Shell>

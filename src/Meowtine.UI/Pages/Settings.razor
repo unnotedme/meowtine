@@ -1,0 +1,105 @@
+@page "/settings"
+@inherits GameScreen
+
+<PageTitle>Settings | Meowtine</PageTitle>
+
+<div class="pg">
+    <BackButton OnClick="@(() => Nav.NavigateTo("/"))" />
+    <Heading>Settings</Heading>
+
+    @if (State.Email is not null)
+    {
+        <a class="card menu" href="/account">
+            <span style="flex: 1; min-width: 0">
+                <strong style="display: block">Account</strong>
+                <span class="sm" style="display: block; overflow-wrap: anywhere">@State.Email</span>
+                <span class="sm" style="display: block">@BackupText</span>
+            </span>
+            <Icon Name="next" />
+        </a>
+        @if (State.Backup == Backup.LoggedOut)
+        {
+            <a class="b1" href="/login">Log in again</a>
+        }
+    }
+    else
+    {
+        <div class="card">
+            <strong>Back up @Game.CatName</strong>
+            <p style="margin: 4px 0 14px">Right now everything lives in this browser only. Clearing its website data deletes your cat and habits.</p>
+            <a class="b1" href="/register">Create an account</a>
+            <a class="tx" href="/login" style="justify-content: center">I already have an account</a>
+        </div>
+    }
+
+    <div role="group" aria-label="Text size">
+        <strong>Text size</strong>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 8px">
+            @foreach (var (size, name) in Sizes)
+            {
+                var on = Display.TextSize == size;
+                <button type="button" class="b2" aria-pressed="@YesNo(on)" style="border-radius: 12px; padding: 8px 4px; flex-direction: column; gap: 0; min-height: 60px"
+                        @onclick="() => Change(d => d.TextSize = size)">
+                    @if (on)
+                    {
+                        <Icon Name="check" Size="18" />
+                    }
+                    @name
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="card" style="padding: 4px 14px">
+        <Switch Label="Plain titles" Note="Swap the pixel font for a simple one."
+                On="@Display.PlainTitles" OnChange="on => Change(d => d.PlainTitles = on)" />
+        <Switch Label="High contrast" Note="White backgrounds and darker buttons."
+                On="@Display.HighContrast" OnChange="on => Change(d => d.HighContrast = on)" />
+        <Switch Label="Reduce motion" Note="Your cat stays still: no blinking, swishing or hopping."
+                On="@Display.ReduceMotion" OnChange="on => Change(d => d.ReduceMotion = on)" />
+    </div>
+
+    @if (asking)
+    {
+        <div class="card" role="alert" style="border-color: var(--berry)">
+            Your latest changes aren't backed up yet. If you log out now, they will be lost.
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px">
+                <button type="button" class="b2" @onclick="() => asking = false">Stay logged in</button>
+                <button type="button" class="b3" @onclick="() => LogOut(true)">Log out anyway</button>
+            </div>
+        </div>
+    }
+    else if (State.Email is not null)
+    {
+        <button type="button" class="b2" disabled="@leaving" @onclick="() => LogOut(false)">@(leaving ? "Backing up…" : "Log out")</button>
+    }
+</div>
+
+@code {
+    private static readonly (double Size, string Name)[] Sizes = [(1, "Standard"), (1.15, "Large"), (1.3, "Largest")];
+
+    private bool asking, leaving;
+
+    private string BackupText => State.Backup switch
+    {
+        Backup.Saved => "Everything is backed up",
+        Backup.Offline => "Offline. Changes back up later",
+        Backup.LoggedOut => "Log in again to keep backing up",
+        Backup.Problem => "The last backup didn't work. Trying again soon",
+        _ => "Backing up…",
+    };
+
+    private async Task LogOut(bool anyway)
+    {
+        leaving = true;
+        var done = await State.LogOutAsync(anyway);
+        leaving = false;
+
+        if (done) Nav.NavigateTo("/welcome");
+        else asking = true;
+    }
+
+    private DisplaySettings Display => Game.Save.Display;
+
+    private Task Change(Action<DisplaySettings> change) => State.DoAsync(game => game.ChangeDisplay(change));
+}

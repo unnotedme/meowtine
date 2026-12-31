@@ -1,0 +1,25 @@
+# GitHub reads this file and runs the tests every time code is uploaded.
+# See the results in the "Actions" tab of the repository.
+name: Tests
+
+on: push
+
+# It only needs to read the code, so it may do nothing else.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest   # a fresh Linux computer that GitHub lends us
+    timeout-minutes: 10      # stop if something hangs
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run the tests
+        run: dotnet test

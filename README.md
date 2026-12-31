@@ -100,6 +100,8 @@ dotnet ef migrations add DescribeYourChange --project src/Meowtine.Api
 dotnet test
 ```
 
+GitHub also runs these tests on every upload. The instructions are in `.github/workflows/tests.yml`, and the results are in the repository's **Actions** tab.
+
 ## Where things are
 
 | Folder | What is in it |

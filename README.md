@@ -51,23 +51,21 @@ Stripe tells the server when something happens to a payment. Two things only wor
 - Fish arrive even if someone pays and closes the page before coming back.
 - Fish go back after a refund or a dispute.
 
-On your own computer, Stripe's command-line tool passes the messages on. Log in once:
+On your own computer, Stripe's command-line tool passes the messages on. Install it once:
 
 ```bash
-stripe login
+npm install -g @stripe/cli
 ```
 
-Start passing them on, and leave it running:
+Then run this in its own Terminal tab, and leave it open while you test payments:
 
 ```bash
-stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded,refund.created,refund.updated,refund.failed,charge.dispute.created,charge.dispute.updated,charge.dispute.closed,charge.dispute.funds_withdrawn,charge.dispute.funds_reinstated --forward-to localhost:5129/api/stripe/webhook
+bash tools/stripe-listen.sh
 ```
 
-It shows a signing secret that starts with `whsec_`. Save it with this, then restart the server:
+It uses the key you already saved, so you don't need to log in. The first time, and after you change the key, it asks you to restart the server.
 
-```bash
-dotnet user-secrets set "Stripe:WebhookSecret" "PASTE_IT_HERE" --project src/Meowtine.Api
-```
+Messages sent while it is closed don't arrive. If you make a refund then, the fish stay until another message about the same payment comes in.
 
 ### Refunds
 
@@ -110,6 +108,7 @@ GitHub also runs these tests on every upload. The instructions are in `.github/w
 | `src/Meowtine.UI` | Everything you see. `Pages` are screens, `Parts` are shared pieces, `Layout` is the frame. |
 | `src/Meowtine.Web` | Runs the app in a browser and saves on the device. |
 | `src/Meowtine.Api` | The server: accounts, backup, the fish market and the database. Start with `Program.cs`. |
+| `tools` | Small scripts for Stripe: saving the test key and passing its messages on. |
 | `tests` | Automatic checks for the rules and the screens. |
 
 ## Done and still to do

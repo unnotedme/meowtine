@@ -80,6 +80,36 @@ Refund a payment in Stripe's dashboard, not in Meowtine. The fish follow the mon
 
 If the fish were already spent, the balance goes below zero. The player keeps their things and earns the fish back. The rule is in `MoneyBack.cs`.
 
+## The iPhone app
+
+It shows the same screens as the browser, and it can send reminders. It works without the server. Only accounts and backup need it.
+
+You need Xcode 26.3 and about 3 GB of free space. Install Microsoft's iPhone tools once. It asks for your Mac's password:
+
+```bash
+sudo dotnet workload install maui-ios --version 10.0.108
+```
+
+Keep that version number. Newer versions need a newer Xcode.
+
+Tell your Mac to use Xcode, also once:
+
+```bash
+sudo xcode-select -s /Applications/Xcode.app
+```
+
+Then open the app in the iPhone simulator:
+
+```bash
+dotnet build src/Meowtine.Phone -t:Run
+```
+
+A few things are different from the browser, and `Device.cs` lists them. There is no fish market in the app, because Apple wants its own payments for things like that.
+
+### How reminders work
+
+After every change, `ReminderPlanner.cs` lists the reminders for the next seven days, and the phone sends them by itself. It leaves out habits that are done, napping or in quiet hours. If nobody opens the app for a week, the reminders stop.
+
 ## Change the database
 
 After changing a class in `Rows.cs` or `AppDb.cs`, make a migration. The server applies it when it starts.
@@ -107,6 +137,7 @@ GitHub also runs these tests on every upload. The instructions are in `.github/w
 | `src/Meowtine.Core` | The rules: fish, habits, cats, shop. No screens. Start with `Game.cs`. |
 | `src/Meowtine.UI` | Everything you see. `Pages` are screens, `Parts` are shared pieces, `Layout` is the frame. |
 | `src/Meowtine.Web` | Runs the app in a browser and saves on the device. |
+| `src/Meowtine.Phone` | The iPhone app: saves to a file, stays logged in and sends reminders. |
 | `src/Meowtine.Api` | The server: accounts, backup, the fish market and the database. Start with `Program.cs`. |
 | `tools` | Small scripts for Stripe: saving the test key and passing its messages on. |
 | `tests` | Automatic checks for the rules and the screens. |

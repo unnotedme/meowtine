@@ -6,6 +6,8 @@ a{color:#A8125F}a:hover{color:#1D2A5E}
 /* The app fills a phone, and sits in the middle of a bigger screen. */
 .mt{width:100%;max-width:430px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 @media (min-width:480px){.mt{border:solid var(--ink);border-width:0 2px}}
+/* While you type on a phone, the keyboard needs the menu's space. */
+@media (max-height:560px){.mt:has(input:focus) nav{display:none}}
 .mt .scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
 .mt .pg{zoom:var(--zoom)}
 .mt p{margin:0}
@@ -30,6 +32,8 @@ a{color:#A8125F}a:hover{color:#1D2A5E}
 .mt .tx{min-height:48px;padding:8px 4px;border:0;background:transparent;font-weight:700;text-decoration:underline;display:flex;align-items:center;gap:4px}
 .mt .ic{flex:none;width:48px;height:48px;padding:0;border:2px solid transparent;border-radius:12px;background:transparent;display:flex;align-items:center;justify-content:center}
 .mt .f{width:100%;min-width:0;min-height:52px;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:#FFFFFF}
+/* iPhones make time boxes as wide as they like unless told otherwise. */
+.mt .f[type=time]{-webkit-appearance:none;appearance:none;min-width:0;box-sizing:border-box}
 .mt .f[aria-invalid=true]{border:3px solid var(--berry)}
 .mt .lb{display:block;font-weight:700;margin-bottom:5px}
 .mt .sm{font-size:14px;line-height:1.4}

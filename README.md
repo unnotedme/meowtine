@@ -92,16 +92,10 @@ sudo dotnet workload install maui-ios --version 10.0.108
 
 Keep that version number. Newer versions need a newer Xcode.
 
-Tell your Mac to use Xcode, also once:
+Then build the app and open it in the iPhone simulator:
 
 ```bash
-sudo xcode-select -s /Applications/Xcode.app
-```
-
-Then open the app in the iPhone simulator:
-
-```bash
-dotnet build src/Meowtine.Phone -t:Run
+./tools/iphone.sh
 ```
 
 A few things are different from the browser, and `Device.cs` lists them. There is no fish market in the app, because Apple wants its own payments for things like that.
@@ -139,7 +133,7 @@ GitHub also runs these tests on every upload. The instructions are in `.github/w
 | `src/Meowtine.Web` | Runs the app in a browser and saves on the device. |
 | `src/Meowtine.Phone` | The iPhone app: saves to a file, stays logged in and sends reminders. |
 | `src/Meowtine.Api` | The server: accounts, backup, the fish market and the database. Start with `Program.cs`. |
-| `tools` | Small scripts for Stripe: saving the test key and passing its messages on. |
+| `tools` | Small scripts: two for Stripe's test key and messages, and one that opens the iPhone app. |
 | `tests` | Automatic checks for the rules and the screens. |
 
 ## Done and still to do

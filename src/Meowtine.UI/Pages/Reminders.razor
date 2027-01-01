@@ -42,11 +42,11 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px">
             <div>
                 <label class="lb" for="from">From</label>
-                <input id="from" class="f" type="time" @bind:get="Save.QuietFrom" @bind:set="time => Change(Save.RemindersOn, time, Save.QuietTo)" @bind:format="HH:mm" />
+                <input id="from" class="f" type="time" @bind:get="Save.QuietFrom" @bind:set="time => Change(Save.RemindersOn, time, Save.QuietTo)" />
             </div>
             <div>
                 <label class="lb" for="to">To</label>
-                <input id="to" class="f" type="time" @bind:get="Save.QuietTo" @bind:set="time => Change(Save.RemindersOn, Save.QuietFrom, time)" @bind:format="HH:mm" />
+                <input id="to" class="f" type="time" @bind:get="Save.QuietTo" @bind:set="time => Change(Save.RemindersOn, Save.QuietFrom, time)" />
             </div>
         </div>
     </section>

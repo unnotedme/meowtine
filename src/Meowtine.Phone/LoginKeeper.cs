@@ -11,7 +11,8 @@ public class LoginKeeper : DelegatingHandler
     private string? cookie;
     private bool opened;
 
-    public LoginKeeper() : base(new HttpClientHandler { UseCookies = false }) { }
+    // Not the usual HttpClientHandler: on an iPhone that one hides the login cookie from this class.
+    public LoginKeeper() : base(new SocketsHttpHandler { UseCookies = false }) { }
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken stop)
     {

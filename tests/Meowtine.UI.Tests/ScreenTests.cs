@@ -293,7 +293,7 @@ public class ScreenTests : BunitContext
         var form = Render<HabitForm>(p => p.Add(f => f.Id, state.Game!.Habits.Single().Id));
 
         form.Find("[aria-label='Remind me']").Click();
-        form.Find("#time").Change("12:30");
+        form.Find("#time").Change("12:30:00");
         Assert.Equal(ReminderPermission.Allowed, phone.Now);
         Assert.Empty(phone.Waiting); // nothing changes until Save
         form.Find("form").Submit();
@@ -326,11 +326,11 @@ public class ScreenTests : BunitContext
         Assert.NotEmpty(phone.Waiting);
         var page = Render<Reminders>();
 
-        page.Find("#from").Change("22:00");
+        page.Find("#from").Change("22:00:00");
         Assert.Contains("10:30 PM is in quiet hours", page.Markup);
         Assert.Empty(phone.Waiting);
 
-        page.Find("#from").Change("23:00");
+        page.Find("#from").Change("23:00:00");
         Assert.NotEmpty(phone.Waiting);
         page.Find("[aria-label='All reminders']").Click();
         Assert.Empty(phone.Waiting);

@@ -11,10 +11,21 @@ public class App : Application
         var web = new BlazorWebView { HostPage = "wwwroot/index.html" };
         web.RootComponents.Add(new RootComponent { Selector = "#app", ComponentType = typeof(Routes) });
 
+#if IOS
+        web.BlazorWebViewInitialized += (_, ready) =>
+        {
+            // The page below and meowtine.css already keep clear of the edges. Without this, the phone does it twice.
+            ready.WebView.ScrollView.ContentInsetAdjustmentBehavior = UIKit.UIScrollViewContentInsetAdjustmentBehavior.Never;
+            ready.WebView.ScrollView.Bounces = false; // only the lists inside should scroll
+        };
+#endif
+
         return new Window(new ContentPage
         {
             BackgroundColor = Color.FromArgb("#CDE9F8"),
-            SafeAreaEdges = SafeAreaEdges.None, // meowtine.css already keeps clear of the notch
+            // Start below the clock, and shrink when the keyboard opens so it never pushes the page up.
+            // meowtine.css looks after the bar at the bottom.
+            SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.None, SafeAreaRegions.SoftInput),
             Content = web,
         }) { Title = "Meowtine" };
     }

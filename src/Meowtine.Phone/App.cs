@@ -22,7 +22,7 @@ public class App : Application
 
         return new Window(new ContentPage
         {
-            BackgroundColor = Color.FromArgb("#CDE9F8"),
+            BackgroundColor = Color.FromArgb("#63C5F2"),
             // Start below the clock, and shrink when the keyboard opens so it never pushes the page up.
             // meowtine.css looks after the bar at the bottom.
             SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.None, SafeAreaRegions.SoftInput),

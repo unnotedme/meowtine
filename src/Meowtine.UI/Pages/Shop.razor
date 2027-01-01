@@ -7,7 +7,7 @@
 <div class="stage pinned">
     <div class="fill"><Room Items="@Preview(Catalog.RoomSlots)" /></div>
     <div class="@Hop kitty"><Cat Breed="@Game.Save.ActiveBreed" Happy="@happy" Items="@Preview(Catalog.CatSlots)" /></div>
-    <div class="says" role="status"><strong style="color: var(--berry)">@Game.CatName:</strong> @Line</div>
+    <div class="says" role="status"><strong style="color: var(--accent)">@Game.CatName:</strong> @Line</div>
 </div>
 
 <div class="pg" style="padding: 14px 16px 20px">
@@ -22,7 +22,7 @@
     <div role="group" aria-label="Shop for" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
         @foreach (var (name, isRoom) in Aisles)
         {
-            <button type="button" class="b2" style="border-radius: 12px" aria-pressed="@YesNo(room == isRoom)" @onclick="() => GoTo(isRoom)">
+            <button type="button" class="b2" style="border-radius: 16px" aria-pressed="@YesNo(room == isRoom)" @onclick="() => GoTo(isRoom)">
                 @if (room == isRoom)
                 {
                     <Icon Name="check" Size="20" />
@@ -57,7 +57,7 @@
                             }
                         </span>
                         <span>@item.Name</span>
-                        <span style="color: var(--berry)">@Status(item, owned, on)</span>
+                        <span style="color: var(--accent)">@Status(item, owned, on)</span>
                     </button>
                 }
             </div>

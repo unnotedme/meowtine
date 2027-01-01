@@ -63,7 +63,7 @@
                 <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(@Steps, 1fr); gap: 6px">
                     @for (var i = 1; i <= Steps; i++)
                     {
-                        <div style="height: 10px; border: 2px solid var(--ink); border-radius: 5px; background: var(@(i <= (int)step ? "--on" : "--card"))"></div>
+                        <div style="height: 10px; border: 1px solid var(--edge); border-radius: 5px; background: var(@(i <= (int)step ? "--on" : "--card"))"></div>
                     }
                 </div>
             </div>
@@ -110,7 +110,7 @@
                         <div style="flex: none; width: 56px; height: 61px"><Cat Breed="@breed" Still="true" /></div>
                         <div style="flex: 1; min-width: 0">
                             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px">
-                                <strong style="color: var(--berry)">@name.Trim()</strong><span class="sm">@Clock(at)</span>
+                                <strong style="color: var(--accent)">@name.Trim()</strong><span class="sm">@Clock(at)</span>
                             </div>
                             @Catalog.BreedById(breed).Remind(Ideas.First(picked.Contains))
                         </div>

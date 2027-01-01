@@ -29,7 +29,7 @@ public class DevMailbox : IEmailSender<AppUser>
         // The links arrive ready for HTML. Email addresses are typed by people, so make those safe.
         var rows = messages.Reverse().Select(m =>
             $"<p>{m.When:HH:mm:ss} to <b>{WebUtility.HtmlEncode(m.To)}</b><br><a href=\"{m.Link}\">{m.Subject}</a></p>");
-        return "<!doctype html><title>Test emails</title><body style='font: 16px Verdana; padding: 16px'>"
+        return "<!doctype html><title>Test emails</title><body style='font: 16px system-ui; padding: 16px'>"
             + "<h1>Test emails</h1>" + (messages.IsEmpty ? "<p>Nothing yet.</p>" : string.Concat(rows));
     }
 }

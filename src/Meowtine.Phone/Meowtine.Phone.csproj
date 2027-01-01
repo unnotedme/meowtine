@@ -31,7 +31,7 @@
 
   <ItemGroup>
     <MauiIcon Include="Resources\AppIcon\icon.svg" />
-    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#CDE9F8" BaseSize="160,160" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#BFEBFB" BaseSize="160,160" />
   </ItemGroup>
 
   <ItemGroup>

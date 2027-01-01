@@ -1,0 +1,22 @@
+@* The sky behind every screen: light ribbons and bubbles at the top, hills at the bottom.
+   They are two drawings, so each stays at its own edge on any phone. Colours and sizes are in meowtine.css. *@
+<div class="sky" aria-hidden="true">
+    <svg class="air" viewBox="0 0 390 600" preserveAspectRatio="xMidYMin slice">
+        <defs>
+            <linearGradient id="ma-ribbon"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0" /><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".6" /><stop offset="1" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
+            <radialGradient id="ma-bubble"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".05" /><stop offset=".72" stop-color="#FFFFFF" stop-opacity=".16" /><stop offset=".95" stop-color="#FFFFFF" stop-opacity=".7" /><stop offset="1" stop-color="#FFFFFF" stop-opacity=".2" /></radialGradient>
+        </defs>
+        <path d="M-20 210C90 90 230 250 410 60V104C250 280 110 140 -20 262Z" fill="url(#ma-ribbon)" />
+        <path d="M-20 300C120 210 250 330 410 190V204C260 350 120 236 -20 322Z" fill="url(#ma-ribbon)" />
+        <g fill="url(#ma-bubble)"><circle cx="386" cy="30" r="17" /><circle cx="362" cy="520" r="34" /><circle cx="318" cy="574" r="12" /></g>
+        <g fill="#FFFFFF" opacity=".85"><ellipse cx="380" cy="22" rx="4" ry="2.5" transform="rotate(-35 380 22)" /><ellipse cx="350" cy="504" rx="7" ry="4" transform="rotate(-35 350 504)" /></g>
+    </svg>
+    <svg class="hills" viewBox="0 690 390 154" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="ma-far" x2="0" y2="1"><stop offset="0" stop-color="#E2FAAE" /><stop offset="1" stop-color="#A5E05A" /></linearGradient>
+            <linearGradient id="ma-near" x2="0" y2="1"><stop offset="0" stop-color="#D3F58F" /><stop offset="1" stop-color="#8FD63F" /></linearGradient>
+        </defs>
+        <path d="M0 742C90 690 190 700 390 764V844H0Z" fill="url(#ma-far)" />
+        <path d="M0 800C130 790 250 730 390 742V844H0Z" fill="url(#ma-near)" />
+    </svg>
+</div>

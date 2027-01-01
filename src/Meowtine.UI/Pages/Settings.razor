@@ -50,7 +50,7 @@
             @foreach (var (size, name) in Sizes)
             {
                 var on = Display.TextSize == size;
-                <button type="button" class="b2" aria-pressed="@YesNo(on)" style="border-radius: 12px; padding: 8px 4px; flex-direction: column; gap: 0; min-height: 60px"
+                <button type="button" class="b2" aria-pressed="@YesNo(on)" style="border-radius: 16px; padding: 8px 4px; flex-direction: column; gap: 0; min-height: 60px"
                         @onclick="() => Change(d => d.TextSize = size)">
                     @if (on)
                     {
@@ -63,7 +63,7 @@
     </div>
 
     <div class="card" style="padding: 4px 14px">
-        <Switch Label="Plain titles" Note="Swap the pixel font for a simple one."
+        <Switch Label="Solid panels" Note="Swap the see-through glass for plain white."
                 On="@Display.PlainTitles" OnChange="on => Change(d => d.PlainTitles = on)" />
         <Switch Label="High contrast" Note="White backgrounds and darker buttons."
                 On="@Display.HighContrast" OnChange="on => Change(d => d.HighContrast = on)" />

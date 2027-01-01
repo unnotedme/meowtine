@@ -11,7 +11,7 @@
         <strong>Glitch cat</strong>
         <div class="sm" style="margin: 2px 0 8px">@(Game.GlitchUnlocked ? "Unlocked! Pick Glitch below to play." : $"{Game.HabitsDone} of {Game.HabitsForGlitch} habits done")</div>
         <div role="progressbar" aria-label="Habits towards the Glitch cat" aria-valuemin="0" aria-valuemax="@Game.HabitsForGlitch" aria-valuenow="@Progress"
-             style="height: 16px; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: var(--card)">
+             style="height: 16px; border: 1px solid var(--edge); border-radius: 8px; overflow: hidden; background: var(--card)">
             <div style="height: 100%; width: @(Progress * 100 / Game.HabitsForGlitch)%; background: var(--on)"></div>
         </div>
     </div>

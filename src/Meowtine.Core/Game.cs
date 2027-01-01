@@ -188,6 +188,14 @@ public class Game(SaveFile save)
         Save.UpdatedAt = DateTimeOffset.UtcNow;
     }
 
+    public void ChangeReminders(bool on, TimeOnly quietFrom, TimeOnly quietTo)
+    {
+        Save.RemindersOn = on;
+        Save.QuietFrom = quietFrom;
+        Save.QuietTo = quietTo;
+        Save.UpdatedAt = DateTimeOffset.UtcNow;
+    }
+
     // ---- Helpers ----
 
     private List<string> ItemsIn(IEnumerable<Slot> slots) =>

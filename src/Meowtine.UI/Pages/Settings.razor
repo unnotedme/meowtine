@@ -1,5 +1,6 @@
 @page "/settings"
 @inherits GameScreen
+@inject Device Device
 
 <PageTitle>Settings | Meowtine</PageTitle>
 
@@ -26,10 +27,21 @@
     {
         <div class="card">
             <strong>Back up @Game.CatName</strong>
-            <p style="margin: 4px 0 14px">Right now everything lives in this browser only. Clearing its website data deletes your cat and habits.</p>
+            <p style="margin: 4px 0 14px">@(Device.IsPhone ? "Right now everything lives on this phone only. Deleting the app deletes your cat and habits." : "Right now everything lives in this browser only. Clearing its website data deletes your cat and habits.")</p>
             <a class="b1" href="/register">Create an account</a>
             <a class="tx" href="/login" style="justify-content: center">I already have an account</a>
         </div>
+    }
+
+    @if (Device.IsPhone)
+    {
+        <a class="card menu" href="/reminders">
+            <span style="flex: 1; min-width: 0">
+                <strong style="display: block">Reminders</strong>
+                <span class="sm" style="display: block">@(Game.Save.RemindersOn ? $"{Game.Habits.Count(h => h.Remind && !h.Napping)} switched on" : "All off")</span>
+            </span>
+            <Icon Name="next" />
+        </a>
     }
 
     <div role="group" aria-label="Text size">

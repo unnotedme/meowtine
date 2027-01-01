@@ -13,6 +13,9 @@ builder.Services.AddScoped<ISaveStore, BrowserSaveStore>();
 builder.Services.AddScoped<GameState>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<MarketService>();
+builder.Services.AddSingleton(new Device(IsPhone: false));
+builder.Services.AddScoped<IReminders, NoReminders>();
+builder.Services.AddScoped<ReminderKeeper>();
 
 // Talks to the server that this page came from.
 builder.Services.AddScoped(_ => new HttpClient

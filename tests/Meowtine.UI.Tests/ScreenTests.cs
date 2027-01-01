@@ -41,6 +41,20 @@ public class ScreenTests : BunitContext
         }
     }
 
+    // Pretends to be the phone, and remembers what it was asked to send.
+    private class FakePhone : IReminders
+    {
+        public ReminderPermission Answer = ReminderPermission.Allowed, Now = ReminderPermission.NotAsked;
+        public IReadOnlyList<Reminder> Waiting = [];
+
+        public Task<ReminderPermission> PermissionAsync() => Task.FromResult(Now);
+        public Task<ReminderPermission> AskAsync() => Task.FromResult(Now = Answer);
+        public Task ReplaceAsync(IReadOnlyList<Reminder> reminders) { Waiting = reminders; return Task.CompletedTask; }
+        public Task OpenSettingsAsync() => Task.CompletedTask;
+    }
+
+    private readonly FakePhone phone = new();
+    private Device device = new(IsPhone: false);
     private readonly MemoryStore store = new();
     private readonly FakeServer server = new();
     private readonly GameState state;
@@ -52,6 +66,10 @@ public class ScreenTests : BunitContext
         Services.AddSingleton(new HttpClient(server) { BaseAddress = new Uri("http://meowtine.test/") });
         Services.AddSingleton<AccountService>();
         Services.AddSingleton<GameState>();
+        Services.AddSingleton<MarketService>();
+        Services.AddTransient(_ => device);
+        Services.AddSingleton<IReminders>(phone);
+        Services.AddSingleton<ReminderKeeper>();
         state = Services.GetRequiredService<GameState>();
         state.LoadAsync().Wait();
     }
@@ -238,5 +256,98 @@ public class ScreenTests : BunitContext
 
         Assert.False(otherTab.HasCat);
         Assert.Null(await store.LoadAsync());
+    }
+
+    // ---- Reminders, which only the phone app has ----
+
+    private void UsePhone() => device = new Device(IsPhone: true);
+
+    [Fact]
+    public async Task First_steps_on_a_phone_set_the_reminder_time()
+    {
+        UsePhone();
+        var page = Render<Welcome>();
+        page.Find("button.tx").Click();
+        page.Find("form").Submit();
+        page.Find("#cat-name").Input("Biscuit");
+        page.Find("form").Submit();
+        page.Find("form").Submit();
+        Assert.Contains("When should Biscuit check in?", page.Markup);
+        Assert.Contains("ok so: drink water!!", page.Markup);
+        Assert.Equal(ReminderPermission.NotAsked, phone.Now);
+
+        page.FindAll("button.opt")[2].Click(); // evening
+        page.Find("form").Submit();
+
+        Assert.Contains("Biscuit has moved in", page.Markup);
+        Assert.Equal(ReminderPermission.Allowed, phone.Now);
+        Assert.All((await store.LoadAsync())!.Habits, h => Assert.Equal((true, new TimeOnly(18, 0)), (h.Remind, h.RemindAt)));
+    }
+
+    [Fact]
+    public async Task Turning_on_a_reminder_asks_the_phone_and_then_waits()
+    {
+        UsePhone();
+        await Adopt("Read");
+        Services.GetRequiredService<ReminderKeeper>().Start();
+        var form = Render<HabitForm>(p => p.Add(f => f.Id, state.Game!.Habits.Single().Id));
+
+        form.Find("[aria-label='Remind me']").Click();
+        form.Find("#time").Change("12:30");
+        Assert.Equal(ReminderPermission.Allowed, phone.Now);
+        Assert.Empty(phone.Waiting); // nothing changes until Save
+        form.Find("form").Submit();
+
+        Assert.InRange(phone.Waiting.Count, 6, 7); // six when it is already past 12:30 today
+        Assert.All(phone.Waiting, r => Assert.Equal(("Biscuit", "Hey, it is time: read."), (r.From, r.Text)));
+    }
+
+    [Fact]
+    public async Task When_the_phone_says_no_the_form_explains_how_to_fix_it()
+    {
+        UsePhone();
+        phone.Answer = ReminderPermission.Refused;
+        await Adopt("Read");
+        var form = Render<HabitForm>();
+
+        Assert.DoesNotContain("Notifications are off", form.Markup);
+        form.Find("[aria-label='Remind me']").Click();
+
+        Assert.Contains("Notifications are off for Meowtine", form.Markup);
+    }
+
+    [Fact]
+    public async Task Quiet_hours_and_the_main_switch_stop_reminders()
+    {
+        UsePhone();
+        await Adopt("Read");
+        await state.DoAsync(game => game.SaveHabit(game.Habits[0].Id, "Read", Days.Every, false, true, new(22, 30)));
+        Services.GetRequiredService<ReminderKeeper>().Start();
+        Assert.NotEmpty(phone.Waiting);
+        var page = Render<Reminders>();
+
+        page.Find("#from").Change("22:00");
+        Assert.Contains("10:30 PM is in quiet hours", page.Markup);
+        Assert.Empty(phone.Waiting);
+
+        page.Find("#from").Change("23:00");
+        Assert.NotEmpty(phone.Waiting);
+        page.Find("[aria-label='All reminders']").Click();
+        Assert.Empty(phone.Waiting);
+        Assert.Contains("Shh. I will stay quiet.", page.Markup);
+    }
+
+    [Fact]
+    public async Task The_browser_has_no_reminders_and_the_phone_has_no_market()
+    {
+        await Adopt("Read");
+        Assert.DoesNotContain("Remind me", Render<HabitForm>().Markup);
+        Assert.Contains("/market", Render<Shop>().Markup);
+
+        UsePhone();
+        Assert.Contains("Remind me", Render<HabitForm>().Markup);
+        Assert.DoesNotContain("/market", Render<Shop>().Markup);
+        Render<Market>();
+        Assert.Equal("/shop", Address);
     }
 }

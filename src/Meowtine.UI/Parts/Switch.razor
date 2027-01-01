@@ -3,11 +3,7 @@
         <strong>@Label</strong>
         <div class="sm">@Note</div>
     </div>
-    <button type="button" class="sw" role="switch" aria-checked="@YesNo(On)" aria-label="@Label"
-            @onclick="() => OnChange.InvokeAsync(!On)">
-        <span aria-hidden="true">@(On ? "On" : "Off")</span>
-        <span class="tr" style="background: var(@(On ? "--on" : "--off")); justify-content: @(On ? "flex-end" : "flex-start")"><span class="kn"></span></span>
-    </button>
+    <SwitchButton Label="@Label" On="@On" OnChange="OnChange" />
 </div>
 
 @code {

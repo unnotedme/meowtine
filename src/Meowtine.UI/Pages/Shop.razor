@@ -1,5 +1,6 @@
 @page "/shop"
 @inherits GameScreen
+@inject Device Device
 
 <PageTitle>Shop | Meowtine</PageTitle>
 
@@ -12,7 +13,10 @@
 <div class="pg" style="padding: 14px 16px 20px">
     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px">
         <Heading>Shop</Heading>
-        <a class="b2" href="/market">Get more fish</a>
+        @if (!Device.IsPhone)
+        {
+            <a class="b2" href="/market">Get more fish</a>
+        }
     </div>
     <BelowZero />
     <div role="group" aria-label="Shop for" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">

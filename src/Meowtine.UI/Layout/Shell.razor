@@ -2,6 +2,7 @@
 @implements IAsyncDisposable
 @inject GameState State
 @inject NavigationManager Nav
+@inject ReminderKeeper Reminders
 @inject IJSRuntime Js
 
 @if (State.Game is not { } game || (!State.HasCat && !WorksWithoutCat))
@@ -32,6 +33,7 @@ else
         State.Changed += Redraw;
         timer = new Timer(_ => InvokeAsync(CheckAsync), null, TimeSpan.FromSeconds(20), TimeSpan.FromSeconds(20));
         await State.LoadAsync();
+        Reminders.Start();
         SendHomeless();
     }
 
@@ -46,7 +48,12 @@ else
 
     // Someone came back to the app, or the internet did.
     [JSInvokable]
-    public Task OnReturn() => State.BackUpAsync();
+    public Task OnReturn()
+    {
+        State.Redraw();
+        Reminders.Update(always: true); // plan seven days from now again
+        return State.BackUpAsync();
+    }
 
     private async Task CheckAsync()
     {

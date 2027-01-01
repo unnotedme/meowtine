@@ -1,6 +1,10 @@
 namespace Meowtine.Core;
 
-public record Reminder(DateTime When, string HabitName);
+// One message from the cat: when, from whom and what it says.
+public record Reminder(DateTime When, string From, string Text);
+
+// Works out which reminders the phone should send in the next seven days.
+// If nobody opens the app for a week, they stop. That is kinder than nagging forever.
 
 public static class ReminderPlanner
 {
@@ -19,7 +23,7 @@ public static class ReminderPlanner
             .SelectMany(day => game.DueOn(day)
                 .Where(h => h.Remind && !IsQuiet(h.RemindAt, save.QuietFrom, save.QuietTo))
                 .Where(h => !game.IsDone(h.Id, day))
-                .Select(h => new Reminder(day.ToDateTime(h.RemindAt), h.Name)))
+                .Select(h => new Reminder(day.ToDateTime(h.RemindAt), game.CatName, game.Cat.Remind(h.Name))))
             .Where(r => r.When > now)
             .OrderBy(r => r.When)
             .Take(Most)

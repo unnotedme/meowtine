@@ -1,6 +1,8 @@
 @page "/habits/new"
 @page "/habits/{Id:guid}"
 @inherits GameScreen
+@inject Device Device
+@inject ReminderKeeper Keeper
 
 <PageTitle>@Title | Meowtine</PageTitle>
 
@@ -35,8 +37,29 @@
     </div>
 
     <div class="card" style="padding: 4px 14px">
+        @if (Device.IsPhone)
+        {
+            <Switch Label="Remind me" Note="@($"A message from {Game.CatName}.")" On="@remind" OnChange="ChangeRemind" />
+            @if (remind)
+            {
+                <div class="row">
+                    <label for="time" style="flex: 1; font-weight: 700">Time</label>
+                    <input id="time" class="f" type="time" style="width: 150px" @bind="remindAt" @bind:format="HH:mm" />
+                </div>
+            }
+        }
         <Switch Label="Let it nap" Note="Pause it and keep its paw prints." On="@napping" OnChange="on => napping = on" />
     </div>
+
+    @if (Device.IsPhone && remind)
+    {
+        <CatMessage Time="@Clock(remindAt)" Text="@Game.Cat.Remind(NoName ? "your new habit" : name.Trim())" />
+        @if (Quiet)
+        {
+            <p role="status" style="color: var(--berry)">@Clock(remindAt) is in quiet hours, so it won't send. <a href="/reminders">Change quiet hours</a></p>
+        }
+        <PermissionCard @ref="permission" />
+    }
 
     @if (asking)
     {
@@ -74,10 +97,14 @@
     private string name = "";
     private Days days = Days.Every;
     private bool napping;
+    private bool remind;
+    private TimeOnly remindAt = new(9, 0);
+    private PermissionCard? permission;
     private bool asking;
 
     private string Title => Id is null ? "New habit" : "Edit habit";
     private bool NoName => string.IsNullOrWhiteSpace(name);
+    private bool Quiet => ReminderPlanner.IsQuiet(remindAt, Game.Save.QuietFrom, Game.Save.QuietTo);
     private bool Bad => NoName || days == Days.None;
 
     protected override void OnInitialized()
@@ -95,13 +122,25 @@
         name = habit.Name;
         days = habit.Days;
         napping = habit.Napping;
+        remind = habit.Remind;
+        remindAt = habit.RemindAt;
     }
 
     private async Task Save()
     {
         if (Bad) return;
-        await State.DoAsync(game => game.SaveHabit(Id, name, days, napping));
+        await State.DoAsync(game => game.SaveHabit(Id, name, days, napping, remind, remindAt));
         GoHome();
+    }
+
+    // The phone asks for permission the first time, not when the app opens.
+    private async Task ChangeRemind(bool on)
+    {
+        remind = on;
+        if (!on) return;
+
+        await Keeper.AskAsync();
+        if (permission is not null) await permission.CheckAsync();
     }
 
     private async Task Delete()

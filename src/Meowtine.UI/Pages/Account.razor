@@ -1,5 +1,6 @@
 @page "/account"
 @inherits AccountScreen
+@inject Device Device
 
 <PageTitle>Account | Meowtine</PageTitle>
 
@@ -11,7 +12,10 @@
         <div style="overflow-wrap: anywhere">@State.Email</div>
     </div>
     <a class="b2" href="/account/password">Change password</a>
-    <a class="b2" href="/api/save" download="meowtine-data.json">Download my data</a>
+    @if (!Device.IsPhone)
+    {
+        <a class="b2" href="/api/save" download="meowtine-data.json">Download my data</a>
+    }
     <div class="grow"></div>
     <a class="tx" href="/account/delete" style="align-self: center; color: var(--berry)">Delete my account</a>
 </div>

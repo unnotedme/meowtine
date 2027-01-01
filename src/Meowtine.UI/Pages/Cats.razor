@@ -1,5 +1,6 @@
 @page "/cats"
 @inherits GameScreen
+@inject Device Device
 
 <PageTitle>Your cats | Meowtine</PageTitle>
 
@@ -27,7 +28,7 @@
         <p>Changing cats costs @Price fish each time. You have @Game.Fish.</p>
     }
     <div class="ft">
-        @if (TooFew && !Locked)
+        @if (TooFew && !Locked && !Device.IsPhone)
         {
             <a class="b2" href="/market">Get more fish</a>
         }

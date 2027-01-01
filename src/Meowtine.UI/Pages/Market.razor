@@ -1,6 +1,7 @@
 @page "/market"
 @inherits GameScreen
 @inject MarketService Seller
+@inject Device Device
 
 <PageTitle>Fish market | Meowtine</PageTitle>
 
@@ -71,7 +72,8 @@
 
     protected override async Task OnInitializedAsync()
     {
-        if (State.Email is null) return;
+        if (Device.IsPhone) Nav.NavigateTo("/shop", replace: true); // see Device.cs
+        if (State.Email is null || Device.IsPhone) return;
         await OpenAsync();
 
         if (Order is not { } id) return;

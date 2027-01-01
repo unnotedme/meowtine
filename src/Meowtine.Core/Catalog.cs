@@ -1,6 +1,12 @@
 namespace Meowtine.Core;
 
-public record Breed(string Id, string Name, string Trait, string Hello, string Yay, string AllDone, bool Locked = false);
+public record Breed(string Id, string Name, string Trait, string Hello, string Yay, string AllDone, string Nudge, bool Locked = false)
+{
+    // How this cat says it, such as "ok so: drink water!!"
+    // Calico starts a new sentence with the habit, so it keeps its capital letter.
+    public string Remind(string habit) => Nudge.Replace("{h}",
+        habit == "" || Id == "calico" ? habit : char.ToLower(habit[0]) + habit[1..]);
+}
 public record Item(string Id, string Name, string Slot, int Price);
 public record FishPack(string Id, int Fish, int Cents)
 {
@@ -15,28 +21,36 @@ public static class Catalog
     [
         new("tuxedo", "Tuxedo",
             "A formal butler. Always on time.", "Good day. Shall we begin?",
-            "Splendidly done.", "A flawless day. I shall polish the silver."),
+            "Splendidly done.", "A flawless day. I shall polish the silver.",
+            "If I may: {h}."),
         new("orange", "Orange",
             "Pure chaos. One brain cell.", "hi!! what are we doing",
-            "we did it!! what did we do", "ALL of them?? we are geniuses"),
+            "we did it!! what did we do", "ALL of them?? we are geniuses",
+            "ok so: {h}!!"),
         new("tabby", "Tabby",
             "Your dependable best friend.", "Hey you. Ready when you are.",
-            "Knew you could.", "Whole list done. Same time tomorrow?"),
+            "Knew you could.", "Whole list done. Same time tomorrow?",
+            "Hey, it is time: {h}."),
         new("ragdoll", "Ragdoll",
             "Sleepy, soft and very gentle.", "Oh, hello. No rush.",
-            "Lovely. Now a small nap.", "All done. Come lie down."),
+            "Lovely. Now a small nap.", "All done. Come lie down.",
+            "Whenever you are ready: {h}."),
         new("black", "Black",
             "A mysterious goth. Secretly sweet.", "I sensed you coming.",
-            "The stars foresaw this.", "The prophecy is complete."),
+            "The stars foresaw this.", "The prophecy is complete.",
+            "The moon whispers: {h}."),
         new("calico", "Calico",
             "A sassy diva with high standards.", "Finally. I was waiting.",
-            "Okay, I am impressed.", "Iconic. Take a bow."),
+            "Okay, I am impressed.", "Iconic. Take a bow.",
+            "Ahem. {h}. I am waiting."),
         new("siamese", "Siamese",
             "Dramatic. Knows all the gossip.", "You will NOT believe today.",
-            "I am telling EVERYONE.", "I am weeping. Bravo!"),
+            "I am telling EVERYONE.", "I am weeping. Bravo!",
+            "BREAKING NEWS: {h}!"),
         new("glitch", "Glitch",
             "Fell out of an old CD-ROM.", "me0w.exe is ready",
-            "+1 +1 +1", "100% complete", Locked: true),
+            "+1 +1 +1", "100% complete",
+            "reminder.exe: {h}", Locked: true),
     ];
 
     // Things your cat wears or plays with.

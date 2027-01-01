@@ -1,0 +1,93 @@
+@page "/reminders"
+@inherits GameScreen
+@inject Device Device
+@inject ReminderKeeper Keeper
+
+<PageTitle>Reminders | Meowtine</PageTitle>
+
+<div class="pg">
+    <BackButton OnClick="@(() => Nav.NavigateTo("/"))" />
+    <Heading>Reminders</Heading>
+
+    @if (Save.RemindersOn && Game.Habits.Any(h => h.Remind))
+    {
+        <PermissionCard @ref="permission" />
+    }
+
+    <div class="card" style="padding: 4px 14px">
+        <Switch Label="All reminders" Note="Turn everything on or off." On="@Save.RemindersOn" OnChange="on => Change(on, Save.QuietFrom, Save.QuietTo)" />
+    </div>
+
+    <CatMessage Time="@(Next is null ? "" : Clock(Next.RemindAt))" Text="@Sample" />
+
+    @if (Save.RemindersOn && Game.Habits.Count > 0)
+    {
+        <div class="card" style="padding: 4px 14px">
+            @foreach (var habit in Game.Habits)
+            {
+                <div @key="habit.Id" class="row">
+                    <a href="/habits/@habit.Id" aria-label="Edit @habit.Name" style="flex: 1; min-width: 0; padding: 4px 0; color: var(--ink); overflow-wrap: anywhere">
+                        <strong style="display: block">@habit.Name</strong>
+                        <span class="sm" style="display: block; color: var(@(WontSend(habit) ? "--berry" : "--ink"))">@When(habit)</span>
+                    </a>
+                    <SwitchButton Label="@($"Remind me: {habit.Name}")" On="@habit.Remind" OnChange="on => Flip(habit, on)" />
+                </div>
+            }
+        </div>
+    }
+
+    <section class="card">
+        <h2 style="margin: 0; font-size: 16px">Quiet hours</h2>
+        <div style="margin: 2px 0 10px">@Game.CatName won't send anything between these times.</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px">
+            <div>
+                <label class="lb" for="from">From</label>
+                <input id="from" class="f" type="time" @bind:get="Save.QuietFrom" @bind:set="time => Change(Save.RemindersOn, time, Save.QuietTo)" @bind:format="HH:mm" />
+            </div>
+            <div>
+                <label class="lb" for="to">To</label>
+                <input id="to" class="f" type="time" @bind:get="Save.QuietTo" @bind:set="time => Change(Save.RemindersOn, Save.QuietFrom, time)" @bind:format="HH:mm" />
+            </div>
+        </div>
+    </section>
+</div>
+
+@code {
+    private PermissionCard? permission;
+
+    private SaveFile Save => Game.Save;
+
+    private Habit? Next => !Save.RemindersOn ? null
+        : Game.Habits.Where(h => h.Remind && !h.Napping).MinBy(h => h.RemindAt);
+
+    private string Sample => !Save.RemindersOn ? "Shh. I will stay quiet."
+        : Next is null ? "Nothing to remind you about yet."
+        : Game.Cat.Remind(Next.Name);
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (!Device.IsPhone) Nav.NavigateTo("/", replace: true); // only the phone app can send them
+    }
+
+    private bool IsQuiet(Habit habit) => ReminderPlanner.IsQuiet(habit.RemindAt, Save.QuietFrom, Save.QuietTo);
+
+    private bool WontSend(Habit habit) => habit.Remind && !habit.Napping && IsQuiet(habit);
+
+    private string When(Habit habit) =>
+        habit.Napping ? "Napping"
+        : !habit.Remind ? "No reminder"
+        : IsQuiet(habit) ? $"{Clock(habit.RemindAt)} is in quiet hours, so it won't send"
+        : $"{Clock(habit.RemindAt)}, {habit.Days.ToText()}";
+
+    private Task Change(bool on, TimeOnly from, TimeOnly to) => State.DoAsync(game => game.ChangeReminders(on, from, to));
+
+    private async Task Flip(Habit habit, bool on)
+    {
+        await State.DoAsync(game => game.SaveHabit(habit.Id, habit.Name, habit.Days, habit.Napping, on));
+        if (!on) return;
+
+        await Keeper.AskAsync();
+        if (permission is not null) await permission.CheckAsync();
+    }
+}

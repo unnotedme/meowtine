@@ -8,8 +8,8 @@ public class Habit
     public string Name { get; set; } = "";
     public Days Days { get; set; } = Days.Every;
     public bool Napping { get; set; }
-    public bool Remind { get; set; }                              // used in stage 7
-    public TimeOnly RemindAt { get; set; } = new TimeOnly(9, 0);  // used in stage 7
+    public bool Remind { get; set; }
+    public TimeOnly RemindAt { get; set; } = new TimeOnly(9, 0);
 
     // The first day this habit existed, so the Week screen
     // doesn't show nap days from before that.

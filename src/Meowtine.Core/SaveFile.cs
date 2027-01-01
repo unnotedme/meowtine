@@ -11,7 +11,7 @@ public class SaveFile
     public string ActiveBreed { get; set; } = "orange";
     public DisplaySettings Display { get; set; } = new();
 
-    // Used in stage 7.
+    // Reminders. Nothing is sent during quiet hours.
     public bool RemindersOn { get; set; } = true;
     public TimeOnly QuietFrom { get; set; } = new(23, 0);
     public TimeOnly QuietTo { get; set; } = new(7, 0);

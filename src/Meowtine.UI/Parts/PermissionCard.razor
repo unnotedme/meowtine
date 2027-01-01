@@ -1,0 +1,34 @@
+@* Shown when the phone is not allowed to show reminders. *@
+@implements IDisposable
+@inject IReminders Reminders
+@inject GameState State
+
+@if (permission == ReminderPermission.Refused)
+{
+    <div class="card" role="alert" style="border-color: var(--berry)">
+        <strong>Notifications are off for Meowtine</strong>
+        <p style="margin: 4px 0 14px">Your phone won't show reminders until you turn them on in its settings.</p>
+        <button type="button" class="b2" style="width: 100%" @onclick="Reminders.OpenSettingsAsync">Open settings</button>
+    </div>
+}
+
+@code {
+    private ReminderPermission permission;
+
+    protected override async Task OnInitializedAsync()
+    {
+        State.Changed += Recheck;
+        await CheckAsync();
+    }
+
+    // Someone may have just come back from the phone's settings, or answered its question.
+    public async Task CheckAsync()
+    {
+        permission = await Reminders.PermissionAsync();
+        StateHasChanged();
+    }
+
+    private void Recheck() => InvokeAsync(CheckAsync);
+
+    public void Dispose() => State.Changed -= Recheck;
+}

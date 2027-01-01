@@ -1,6 +1,8 @@
 @page "/welcome"
 @layout BareLayout
 @inherits GameScreen
+@inject Device Device
+@inject ReminderKeeper Keeper
 
 <PageTitle>Welcome to Meowtine</PageTitle>
 
@@ -57,9 +59,9 @@
         <form class="pg" @onsubmit="Next">
             <BackButton OnClick="() => step--" />
             <div>
-                <div class="sm" style="margin-bottom: 6px">Step @((int)step) of 3</div>
-                <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px">
-                    @for (var i = 1; i <= 3; i++)
+                <div class="sm" style="margin-bottom: 6px">Step @((int)step) of @Steps</div>
+                <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(@Steps, 1fr); gap: 6px">
+                    @for (var i = 1; i <= Steps; i++)
                     {
                         <div style="height: 10px; border: 2px solid var(--ink); border-radius: 5px; background: var(@(i <= (int)step ? "--on" : "--card"))"></div>
                     }
@@ -82,6 +84,39 @@
                     <input id="cat-name" class="f" type="text" maxlength="12" autocomplete="off" @bind="name" @bind:event="oninput" />
                 </div>
                 <p class="sm">Up to 12 letters. You can change it later.</p>
+            }
+            else if (step == Step.When)
+            {
+                <Heading TakeFocus="true">When should @name.Trim() check in?</Heading>
+                <div role="radiogroup" aria-label="Reminder time" style="display: flex; flex-direction: column; gap: 8px">
+                    @foreach (var (label, time) in Times)
+                    {
+                        <button type="button" class="opt" role="radio" aria-checked="@YesNo(remindAt == time)" @onclick="() => remindAt = time">
+                            <span class="bx" style="border-radius: 14px">
+                                @if (remindAt == time)
+                                {
+                                    <span style="width: 14px; height: 14px; border-radius: 7px; background: var(--ink)"></span>
+                                }
+                            </span>
+                            <span style="flex: 1">@label</span>
+                            <span class="sm">@(time is null ? "" : Clock(time.Value))</span>
+                        </button>
+                    }
+                </div>
+                @if (remindAt is { } at)
+                {
+                    <strong>It will look like this</strong>
+                    <div class="card" style="display: flex; align-items: center; gap: 12px">
+                        <div style="flex: none; width: 56px; height: 61px"><Cat Breed="@breed" Still="true" /></div>
+                        <div style="flex: 1; min-width: 0">
+                            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px">
+                                <strong style="color: var(--berry)">@name.Trim()</strong><span class="sm">@Clock(at)</span>
+                            </div>
+                            @Catalog.BreedById(breed).Remind(Ideas.First(picked.Contains))
+                        </div>
+                    </div>
+                    <p class="sm">Your phone will ask if Meowtine may send notifications. You can change times later.</p>
+                }
             }
             else
             {
@@ -110,7 +145,7 @@
 </div>
 
 @code {
-    private enum Step { Hello, Cat, Name, Habits, Ready }
+    private enum Step { Hello, Cat, Name, Habits, When, Ready }
 
     private static readonly string[] Sky = ["clouds", "lime"], Bowtie = ["bowtie"], Bell = ["bell"], Bandana = ["bandana"];
     private static readonly string[] Ideas =
@@ -119,10 +154,20 @@
         "Stretch for 5 minutes", "Tidy for 5 minutes", "Message a friend", "Lights out by 11",
     ];
 
+    private static readonly (string Label, TimeOnly? Time)[] Times =
+        [("Morning", new(8, 0)), ("Midday", new(12, 30)), ("Evening", new(18, 0)), ("No reminders", null)];
+
     private Step step = Step.Hello;
     private string breed = "orange";
     private string name = "";
     private readonly HashSet<string> picked = ["Drink water", "Walk outside"];
+
+    private TimeOnly? remindAt = new(8, 0);
+
+    private int Steps => Device.IsPhone ? 4 : 3; // only the phone app can remind you
+
+    // The step that saves everything.
+    private bool Last => step == Step.When || step == Step.Habits && (!Device.IsPhone || picked.Count == 0);
 
     private bool Locked => Game.IsLocked(Catalog.BreedById(breed));
 
@@ -132,6 +177,7 @@
     {
         Step.Cat => Locked ? $"Unlocks after {Game.HabitsForGlitch} habits" : $"Choose {Catalog.BreedById(breed).Name}",
         Step.Name => Stuck ? "Name your cat first" : $"Adopt {name.Trim()}",
+        Step.When => remindAt is null ? "Continue without reminders" : "Turn on reminders",
         _ => picked.Count == 0 ? "Skip for now" : $"Start with {Plural(picked.Count, "habit")}",
     };
 
@@ -152,15 +198,21 @@
     {
         if (Stuck) return;
 
-        if (step == Step.Habits)
+        if (!Last)
         {
-            await State.DoAsync(game =>
-            {
-                game.ChooseCat(breed, name);
-                foreach (var idea in Ideas.Where(picked.Contains)) game.SaveHabit(null, idea, Days.Every, napping: false);
-            });
+            step++;
+            return;
         }
 
-        step++;
+        var remind = step == Step.When && remindAt is not null;
+        await State.DoAsync(game =>
+        {
+            game.ChooseCat(breed, name);
+            foreach (var idea in Ideas.Where(picked.Contains))
+                game.SaveHabit(null, idea, Days.Every, napping: false, remind, remindAt);
+        });
+
+        if (remind) await Keeper.AskAsync(); // the phone shows its own question here
+        step = Step.Ready;
     }
 }

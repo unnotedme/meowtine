@@ -1,0 +1,17 @@
+@* Shows what a reminder looks like. *@
+@inherits GameScreen
+
+<div class="card" style="display: flex; align-items: center; gap: 12px">
+    <div style="flex: none; width: 56px; height: 61px"><Cat Breed="@Game.Save.ActiveBreed" Items="@Game.Wearing" Still="true" /></div>
+    <div style="flex: 1; min-width: 0; overflow-wrap: anywhere">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px">
+            <strong style="color: var(--berry)">@Game.CatName</strong><span class="sm">@Time</span>
+        </div>
+        @Text
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string Time { get; set; } = "";
+}

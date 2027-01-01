@@ -1,0 +1,11 @@
+<button type="button" class="sw" role="switch" aria-checked="@YesNo(On)" aria-label="@Label"
+        @onclick="() => OnChange.InvokeAsync(!On)">
+    <span aria-hidden="true">@(On ? "On" : "Off")</span>
+    <span class="tr" style="background: var(@(On ? "--on" : "--off")); justify-content: @(On ? "flex-end" : "flex-start")"><span class="kn"></span></span>
+</button>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public bool On { get; set; }
+    [Parameter] public EventCallback<bool> OnChange { get; set; }
+}

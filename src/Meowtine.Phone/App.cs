@@ -17,6 +17,9 @@ public class App : Application
             // The page below and meowtine.css already keep clear of the edges. Without this, the phone does it twice.
             ready.WebView.ScrollView.ContentInsetAdjustmentBehavior = UIKit.UIScrollViewContentInsetAdjustmentBehavior.Never;
             ready.WebView.ScrollView.Bounces = false; // only the lists inside should scroll
+            // See-through until the page is ready, so the sky colour below shows instead of a white flash.
+            ready.WebView.Opaque = false;
+            ready.WebView.BackgroundColor = UIKit.UIColor.Clear;
         };
 #endif
 

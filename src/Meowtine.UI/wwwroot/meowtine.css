@@ -46,7 +46,7 @@ a{color:#00568C}a:hover{color:#0B3350}
     --lime:linear-gradient(#E3FBAE,#A9E34B 49%,#82CF20 51%,#BDF067);
     --limeedge:#3C7A0C;
     --onlime:#0C2E0A;
-    --foot:linear-gradient(rgba(240,251,255,0),rgba(240,251,255,.94) 22px);
+    --foot:linear-gradient(rgba(240,251,255,0),#F0FBFF 22px);
     --lift:0 0 0 1px rgba(255,255,255,.7) inset,0 5px 14px rgba(0,66,110,.2);
     font-family:'Open Sans','Segoe UI',Frutiger,'Myriad Pro',system-ui,sans-serif;font-size:16px;line-height:1.45;font-variant-ligatures:none;color:var(--ink);background:#BFEBFB
 }
